@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/*
+ * Token desain (CLAUDE.md §3.1). Nama token = nama kelas Tailwind,
+ * contoh: bg-peach, text-terracotta-dark, border-gold.
+ *
+ * Aturan kontras (§3.2) yang WAJIB dipatuhi:
+ * - terracotta   : latar tombol/elemen UI besar. JANGAN untuk teks di atas ivory.
+ * - gold         : dekorasi saja (garis, ornamen). JANGAN untuk teks.
+ * - terracotta-dark & gold-dark : untuk TEKS berwarna di atas ivory.
+ * - Di atas peach hanya pakai teks espresso (terracotta-dark/peach = 2,78, gagal).
+ */
+@theme {
+  --color-peach: #F6B89E;
+  --color-terracotta: #D97A54;
+  --color-terracotta-dark: #BC532A;
+  --color-gold: #C59B27;
+  --color-gold-dark: #8C6E1C;
+  --color-espresso: #2C2623;
+  --color-ivory: #FDF8F5;
+
+  /* Font sistem saja: tanpa Google Fonts / CDN (§3.3). */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-ivory text-espresso antialiased;
+  }
+
+  /* Cincin fokus yang jelas untuk navigasi keyboard (rasio UI ≥ 3:1). */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-terracotta-dark;
+  }
+}

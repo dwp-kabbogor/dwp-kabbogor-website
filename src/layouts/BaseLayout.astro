@@ -1,0 +1,45 @@
+---
+/*
+ * Layout dasar semua halaman: <head>, tautan "lewati ke konten",
+ * header, konten utama, footer.
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { situs } from '../lib/situs';
+
+interface Props {
+  /** Judul halaman; otomatis diberi akhiran nama situs. */
+  title?: string;
+  description?: string;
+}
+
+const { title, description = situs.deskripsi } = Astro.props;
+const judulLengkap = title ? `${title} | ${situs.namaPendek}` : situs.nama;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judulLengkap}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#FDF8F5" />
+  </head>
+  <body class="flex min-h-screen flex-col font-sans">
+    <a
+      href="#konten"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-terracotta-dark focus:px-4 focus:py-2 focus:text-white"
+    >
+      Lewati ke konten utama
+    </a>
+    <Header />
+    <main id="konten" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

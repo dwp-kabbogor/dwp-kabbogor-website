@@ -1,0 +1,59 @@
+---
+/*
+ * Footer situs. Latar peach dengan teks espresso (rasio 8,71).
+ * Di atas peach JANGAN memakai teks terracotta-dark/gold-dark (< 3:1).
+ * Baris hak cipta berlatar espresso dengan teks ivory (rasio 14,14).
+ */
+import Logo from './Logo.astro';
+import { menuUtama, menuLainnya } from '../lib/navigasi';
+import { situs } from '../lib/situs';
+
+const tahun = new Date().getFullYear();
+---
+
+<footer class="mt-16 bg-peach">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="flex items-start gap-3">
+      <Logo height={64} />
+      <div>
+        <p class="font-semibold">{situs.nama}</p>
+        <!-- Alamat dan kontak diisi dari koleksi `pengaturan` di Tahap 4. -->
+      </div>
+    </div>
+
+    <nav aria-label="Menu utama di footer">
+      <h2 class="mb-2 font-bold">Menu</h2>
+      <ul class="space-y-1">
+        {menuUtama.map((item) => (
+          <li><a href={item.href} class="underline-offset-4 hover:underline">{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Tautan lainnya">
+      <h2 class="mb-2 font-bold">Lainnya</h2>
+      <ul class="space-y-1">
+        {menuLainnya.map((item) => (
+          <li><a href={item.href} class="underline-offset-4 hover:underline">{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="bg-espresso text-ivory">
+    <p class="mx-auto max-w-6xl px-4 py-3 text-sm">
+      &copy; {tahun} {situs.nama}
+    </p>
+  </div>
+</footer>
+
+<style>
+  /* Cincin fokus di atas peach/espresso: terracotta-dark kurang kontras
+     di peach (2,78), jadi pakai espresso di area peach dan ivory di area gelap. */
+  footer :focus-visible {
+    outline-color: var(--color-espresso);
+  }
+  footer .bg-espresso :focus-visible {
+    outline-color: var(--color-ivory);
+  }
+</style>

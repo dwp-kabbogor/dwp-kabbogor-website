@@ -13,6 +13,12 @@ export default defineConfig({
   // Situs statis murni (default Astro), tanpa adapter server.
   output: 'static',
 
+  build: {
+    // Semua CSS jadi file .css terpisah, tidak pernah <style> inline,
+    // supaya CSP `style-src 'self'` (§8) tidak perlu 'unsafe-inline'.
+    inlineStylesheets: 'never',
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },

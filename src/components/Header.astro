@@ -1,0 +1,85 @@
+---
+/*
+ * Header situs: logo + nama di kiri, navigasi di kanan.
+ *
+ * Menu mobile memakai elemen <details>/<summary> bawaan HTML, sehingga
+ * berfungsi TANPA JavaScript (cocok dengan CSP ketat di §8) dan otomatis
+ * bisa dioperasikan dengan keyboard serta pembaca layar.
+ */
+import Logo from './Logo.astro';
+import { menuUtama, isAktif } from '../lib/navigasi';
+import { situs } from '../lib/situs';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="border-b-2 border-gold bg-ivory">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="flex items-center gap-3 no-underline" aria-label={`${situs.nama} — Beranda`}>
+      <Logo height={48} />
+      <span class="leading-tight">
+        <span class="block text-sm font-semibold sm:text-base">Dharma Wanita Persatuan</span>
+        <span class="block text-xs text-gold-dark sm:text-sm">Kabupaten Bogor</span>
+      </span>
+    </a>
+
+    <!-- Navigasi desktop (layar ≥ md) -->
+    <nav aria-label="Navigasi utama" class="hidden md:block">
+      <ul class="flex gap-1">
+        {menuUtama.map((item) => {
+          const aktif = isAktif(item.href, pathname);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={aktif ? 'page' : undefined}
+                class:list={[
+                  'block rounded px-3 py-2 font-medium hover:text-terracotta-dark hover:underline',
+                  aktif && 'text-terracotta-dark underline decoration-2 underline-offset-4',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <!-- Navigasi mobile (layar < md) -->
+    <details class="group relative md:hidden">
+      <summary
+        class="flex cursor-pointer list-none items-center gap-2 rounded border border-espresso px-3 py-2 font-medium [&::-webkit-details-marker]:hidden"
+      >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+          <path class="group-open:hidden" d="M3 5h14M3 10h14M3 15h14" />
+          <path class="hidden group-open:block" d="M5 5l10 10M15 5L5 15" />
+        </svg>
+        Menu
+      </summary>
+      <nav aria-label="Navigasi utama" class="absolute right-0 z-20 mt-2 w-56 rounded border border-espresso/20 bg-ivory shadow-lg">
+        <ul class="py-2">
+          {menuUtama.map((item) => {
+            const aktif = isAktif(item.href, pathname);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={aktif ? 'page' : undefined}
+                  class:list={[
+                    // Hover berlatar peach: teks tetap espresso (espresso/peach = 8,71).
+                    // Jangan pakai text-terracotta-dark di sini (terracotta-dark/peach = 2,78).
+                    'block border-l-4 px-4 py-3 font-medium hover:bg-peach',
+                    aktif ? 'border-terracotta-dark font-bold' : 'border-transparent',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,39 @@
+---
+/*
+ * Logo.astro — SATU-SATUNYA tempat logo dirujuk (header, footer, dll.).
+ *
+ * CARA MENGGANTI DENGAN LOGO RESMI:
+ * 1. Simpan file logo di folder src/assets/logo/ dengan nama
+ *    `logo-dwp.svg` (disarankan) atau `logo-dwp.png`
+ *    (PNG minimal 256 px tingginya, latar transparan).
+ * 2. Ubah baris import di bawah, contoh:
+ *      import logoFile from '../assets/logo/logo-dwp.svg';
+ *    atau
+ *      import logoFile from '../assets/logo/logo-dwp.png';
+ * 3. Jalankan `npm run build` untuk memastikan tidak ada error.
+ * 4. (Opsional) hapus logo-placeholder.svg.
+ *
+ * Tidak ada perubahan lain yang diperlukan. Rasio lebar/tinggi diambil
+ * otomatis dari file, sehingga logo berbentuk apa pun tetap proporsional.
+ */
+import { Image } from 'astro:assets';
+import logoFile from '../assets/logo/logo-placeholder.svg';
+
+interface Props {
+  /** Tinggi logo dalam piksel CSS. */
+  height?: number;
+  class?: string;
+}
+
+const { height = 48, class: className } = Astro.props;
+const width = Math.round((logoFile.width / logoFile.height) * height);
+---
+
+<Image
+  src={logoFile}
+  alt="Logo Dharma Wanita Persatuan Kabupaten Bogor"
+  width={width}
+  height={height}
+  class={className}
+  loading="eager"
+/>
