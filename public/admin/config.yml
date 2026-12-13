@@ -6,9 +6,9 @@ backend:
   name: github
   repo: dwp-kabbogor/dwp-kabbogor-website
   branch: main
-  # URL OAuth Worker (§7). GANTI "GANTI-NAMA-AKUN" dengan subdomain workers.dev
-  # akun Cloudflare setelah Worker dwp-kabbogor-oauth dibuat.
-  base_url: https://dwp-kabbogor-oauth.GANTI-NAMA-AKUN.workers.dev
+  # URL OAuth Worker (§7). Jika subdomain workers.dev berubah, ganti juga
+  # connect-src admin di public/_headers.
+  base_url: https://dwp-kabbogor-oauth.dwp-kabbogor.workers.dev
   auth_endpoint: auth
   # Scope tersempit untuk repo publik (§7). Worker juga memaksakan nilai ini.
   auth_scope: public_repo

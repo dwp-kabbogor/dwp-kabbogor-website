@@ -35,14 +35,14 @@
 # - avatars.githubusercontent.com : foto profil admin di pojok kanan atas.
 # - api.github.com     : backend GitHub (baca/tulis konten).
 # - www.githubstatus.com : Decap mengecek status layanan GitHub.
-# - origin OAuth Worker: GANTI "GANTI-NAMA-AKUN" bersamaan dengan base_url di
-#   public/admin/config.yml. (Login memakai popup + postMessage, bukan fetch.)
+# - origin OAuth Worker: harus sama dengan base_url di public/admin/config.yml;
+#   ganti keduanya bersamaan. (Login memakai popup + postMessage, bukan fetch.)
 # Skrip tetap hanya dari 'self' (decap-cms.js lokal); tidak ada skrip inline.
 # COOP tidak dipasang di admin: nilai same-origin memutus window.opener popup login.
 /admin/*
   ! Content-Security-Policy
   ! Cross-Origin-Opener-Policy
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' blob: https://api.github.com https://www.githubstatus.com https://dwp-kabbogor-oauth.GANTI-NAMA-AKUN.workers.dev; media-src 'self' blob:; object-src 'none'; frame-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' blob: https://api.github.com https://www.githubstatus.com https://dwp-kabbogor-oauth.dwp-kabbogor.workers.dev; media-src 'self' blob:; object-src 'none'; frame-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
 
@@ -54,6 +54,6 @@
   ! Cross-Origin-Opener-Policy
   ! X-Robots-Tag
   ! Cache-Control
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' blob: https://api.github.com https://www.githubstatus.com https://dwp-kabbogor-oauth.GANTI-NAMA-AKUN.workers.dev; media-src 'self' blob:; object-src 'none'; frame-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' blob: https://api.github.com https://www.githubstatus.com https://dwp-kabbogor-oauth.dwp-kabbogor.workers.dev; media-src 'self' blob:; object-src 'none'; frame-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
