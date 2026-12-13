@@ -1,0 +1,37 @@
+---
+/* Navigasi halaman: Sebelumnya / nomor halaman / Berikutnya. */
+import { urlHalaman } from '../lib/konten';
+
+interface Props {
+  halaman: number;
+  totalHalaman: number;
+  /** URL dasar daftar, mis. "/berita/". */
+  dasar: string;
+}
+
+const { halaman, totalHalaman, dasar } = Astro.props;
+const nomor = Array.from({ length: totalHalaman }, (_, i) => i + 1);
+const tombol = 'inline-flex min-w-11 items-center justify-center rounded border px-3 py-2 font-medium';
+---
+
+{totalHalaman > 1 && (
+  <nav aria-label="Halaman" class="mt-10">
+    <ul class="flex flex-wrap items-center justify-center gap-2">
+      {halaman > 1 && (
+        <li><a href={urlHalaman(dasar, halaman - 1)} rel="prev" class:list={[tombol, 'border-espresso hover:bg-peach']}>‹ Sebelumnya</a></li>
+      )}
+      {nomor.map((n) => (
+        <li>
+          {n === halaman ? (
+            <span aria-current="page" class:list={[tombol, 'border-terracotta-dark bg-terracotta-dark text-white']}>{n}</span>
+          ) : (
+            <a href={urlHalaman(dasar, n)} class:list={[tombol, 'border-espresso hover:bg-peach']} aria-label={`Halaman ${n}`}>{n}</a>
+          )}
+        </li>
+      ))}
+      {halaman < totalHalaman && (
+        <li><a href={urlHalaman(dasar, halaman + 1)} rel="next" class:list={[tombol, 'border-espresso hover:bg-peach']}>Berikutnya ›</a></li>
+      )}
+    </ul>
+  </nav>
+)}

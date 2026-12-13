@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JudulHalaman from '../../components/JudulHalaman.astro';
+import Kartu from '../../components/Kartu.astro';
+import { prestasiTerurut } from '../../lib/konten';
+
+const prestasi = await prestasiTerurut();
+---
+
+<BaseLayout title="Prestasi" description="Prestasi yang diraih Dharma Wanita Persatuan Kabupaten Bogor.">
+  <JudulHalaman judul="Prestasi" />
+  {prestasi.length === 0 ? (
+    <p>Belum ada prestasi.</p>
+  ) : (
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {prestasi.map((p) => (
+        <li class="flex">
+          <Kartu href={`/prestasi/${p.id}/`} foto={p.data.foto[0]} judul={p.data.title} tanggal={p.data.date} ringkasan={p.data.ringkasan} label={p.data.tingkat} heading="h2" />
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+/*
+ * Galeri foto. Setiap foto kecil adalah tautan ke versi besar (WebP 1600 px)
+ * yang dibuka langsung oleh browser — tanpa JavaScript/lightbox.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  foto: { src: ImageMetadata; alt: string }[];
+}
+
+const { foto } = Astro.props;
+const besar = await Promise.all(
+  foto.map((f) => getImage({ src: f.src, width: Math.min(1600, f.src.width), format: 'webp' })),
+);
+---
+
+<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+  {foto.map((f, i) => (
+    <li>
+      <a href={besar[i].src} class="block overflow-hidden rounded-lg" aria-label={`Lihat foto ukuran besar: ${f.alt}`}>
+        <Image
+          src={f.src}
+          alt={f.alt}
+          widths={[300, 600]}
+          sizes="(min-width: 640px) 33vw, 50vw"
+          class="aspect-square w-full object-cover transition hover:scale-105"
+        />
+      </a>
+    </li>
+  ))}
+</ul>

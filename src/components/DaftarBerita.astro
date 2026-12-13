@@ -1,0 +1,73 @@
+---
+/*
+ * Isi halaman daftar berita: filter kategori, grid kartu, pagination.
+ * Dipakai oleh /berita/, /berita/halaman/N/, /berita/kategori/X/ dan
+ * /berita/kategori/X/halaman/N/.
+ * Filter kategori berupa tautan ke halaman statis per kategori, jadi
+ * berfungsi tanpa JavaScript.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Kartu from './Kartu.astro';
+import Paginasi from './Paginasi.astro';
+import { kategoriTerurut, paginasi } from '../lib/konten';
+
+interface Props {
+  /** Semua berita yang lolos filter, sudah terurut. */
+  berita: CollectionEntry<'berita'>[];
+  halaman: number;
+  /** URL dasar daftar ini (untuk pagination). */
+  dasar: string;
+  /** Slug kategori aktif, kosong = semua. */
+  kategoriAktif?: string;
+}
+
+const { berita, halaman, dasar, kategoriAktif } = Astro.props;
+const semuaKategori = await kategoriTerurut();
+const namaKategori = new Map(semuaKategori.map((k) => [k.id, k.data.nama]));
+const { isi, totalHalaman } = paginasi(berita, halaman);
+
+const chip = 'inline-block rounded-full border px-4 py-1.5 text-sm font-medium';
+const chipAktif = 'border-terracotta-dark bg-terracotta-dark text-white';
+const chipBiasa = 'border-espresso/40 hover:bg-peach';
+---
+
+<nav aria-label="Filter kategori berita" class="mb-8">
+  <ul class="flex flex-wrap gap-2">
+    <li>
+      <a href="/berita/" aria-current={!kategoriAktif ? 'page' : undefined} class:list={[chip, !kategoriAktif ? chipAktif : chipBiasa]}>Semua</a>
+    </li>
+    {semuaKategori.map((k) => (
+      <li>
+        <a
+          href={`/berita/kategori/${k.id}/`}
+          aria-current={k.id === kategoriAktif ? 'page' : undefined}
+          class:list={[chip, k.id === kategoriAktif ? chipAktif : chipBiasa]}
+        >
+          {k.data.nama}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+{isi.length === 0 ? (
+  <p>Belum ada berita{kategoriAktif && ' pada kategori ini'}.</p>
+) : (
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {isi.map((b) => (
+      <li class="flex">
+        <Kartu
+          href={`/berita/${b.id}/`}
+          foto={b.data.cover}
+          judul={b.data.title}
+          tanggal={b.data.date}
+          ringkasan={b.data.ringkasan}
+          label={namaKategori.get(b.data.kategori.id)}
+          heading="h2"
+        />
+      </li>
+    ))}
+  </ul>
+)}
+
+<Paginasi halaman={halaman} totalHalaman={totalHalaman} dasar={dasar} />

@@ -1,0 +1,15 @@
+---
+/* Judul halaman (h1) dengan garis dekorasi emas. */
+interface Props {
+  judul: string;
+  keterangan?: string;
+}
+const { judul, keterangan } = Astro.props;
+---
+
+<header class="mb-8">
+  <h1 class="text-2xl font-bold text-terracotta-dark sm:text-3xl">{judul}</h1>
+  <div class="mt-2 h-1 w-16 rounded bg-gold" aria-hidden="true"></div>
+  {keterangan && <p class="mt-3 max-w-prose">{keterangan}</p>}
+  <slot />
+</header>

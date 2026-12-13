@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JudulHalaman from '../../components/JudulHalaman.astro';
+import DaftarBerita from '../../components/DaftarBerita.astro';
+import { beritaTerurut } from '../../lib/konten';
+
+const berita = await beritaTerurut();
+---
+
+<BaseLayout title="Berita" description="Berita kegiatan Dharma Wanita Persatuan Kabupaten Bogor.">
+  <JudulHalaman judul="Berita" />
+  <DaftarBerita berita={berita} halaman={1} dasar="/berita/" />
+</BaseLayout>

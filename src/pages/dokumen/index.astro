@@ -1,0 +1,49 @@
+---
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JudulHalaman from '../../components/JudulHalaman.astro';
+import { dokumenTerurut } from '../../lib/konten';
+import { formatTanggal, isoTanggal } from '../../lib/tanggal';
+
+const dokumen = await dokumenTerurut();
+
+/** Ukuran file PDF di public/ (dibaca saat build). Build gagal bila file hilang. */
+function ukuran(file: string) {
+  const path = join(process.cwd(), 'public', file);
+  let byte: number;
+  try {
+    byte = statSync(path).size;
+  } catch {
+    throw new Error(`File dokumen tidak ditemukan: public${file}. Periksa koleksi dokumen.`);
+  }
+  return byte < 1024 * 1024 ? `${Math.max(1, Math.round(byte / 1024))} KB` : `${(byte / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
+}
+---
+
+<BaseLayout title="Dokumen" description="Unduhan dokumen Dharma Wanita Persatuan Kabupaten Bogor.">
+  <JudulHalaman judul="Dokumen" keterangan="Dokumen dalam format PDF yang dapat diunduh." />
+  {dokumen.length === 0 ? (
+    <p>Belum ada dokumen.</p>
+  ) : (
+    <ul class="max-w-3xl space-y-4">
+      {dokumen.map((d) => (
+        <li id={`dokumen-${d.id}`} class="flex flex-col gap-3 rounded-lg border border-espresso/15 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <h2 class="font-bold leading-snug">{d.data.title}</h2>
+            <p class="mt-1 text-sm text-gold-dark"><time datetime={isoTanggal(d.data.tanggal)}>{formatTanggal(d.data.tanggal)}</time></p>
+            {d.data.deskripsi && <p class="mt-1 text-sm">{d.data.deskripsi}</p>}
+          </div>
+          <a
+            href={d.data.file}
+            download
+            class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded bg-terracotta-dark px-4 py-2 font-semibold text-white hover:bg-espresso sm:self-center"
+          >
+            Unduh PDF <span class="font-normal">({ukuran(d.data.file)})</span>
+            <span class="sr-only">: {d.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>

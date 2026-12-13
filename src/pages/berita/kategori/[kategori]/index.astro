@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import JudulHalaman from '../../../../components/JudulHalaman.astro';
+import DaftarBerita from '../../../../components/DaftarBerita.astro';
+import { beritaTerurut, kategoriTerurut } from '../../../../lib/konten';
+
+export const getStaticPaths = (async () => {
+  const [semua, kategori] = await Promise.all([beritaTerurut(), kategoriTerurut()]);
+  return kategori.map((k) => ({
+    params: { kategori: k.id },
+    props: { nama: k.data.nama, berita: semua.filter((b) => b.data.kategori.id === k.id) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { nama, berita } = Astro.props;
+const { kategori } = Astro.params;
+---
+
+<BaseLayout title={`Berita ${nama}`}>
+  <JudulHalaman judul={`Berita: ${nama}`} />
+  <DaftarBerita berita={berita} halaman={1} dasar={`/berita/kategori/${kategori}/`} kategoriAktif={kategori} />
+</BaseLayout>

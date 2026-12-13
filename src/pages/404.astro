@@ -1,0 +1,13 @@
+---
+/* Halaman 404. Cloudflare Pages otomatis menyajikan 404.html untuk URL yang tidak ada. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+---
+
+<BaseLayout title="Halaman Tidak Ditemukan">
+  <JudulHalaman judul="Halaman Tidak Ditemukan" keterangan="Maaf, halaman yang Anda cari tidak ada atau sudah dipindahkan." />
+  <ul class="space-y-2">
+    <li><a href="/" class="font-semibold text-terracotta-dark underline underline-offset-4">Kembali ke Beranda</a></li>
+    <li><a href="/cari/" class="font-semibold text-terracotta-dark underline underline-offset-4">Cari di situs ini</a></li>
+  </ul>
+</BaseLayout>

@@ -33,3 +33,40 @@
     @apply outline-2 outline-offset-2 outline-terracotta-dark;
   }
 }
+
+/*
+ * Tipografi isi Markdown dari CMS (berita, prestasi).
+ * Dibuat sendiri karena @tailwindcss/typography tidak ada di allowlist (§6.3).
+ */
+@layer components {
+  .konten-md {
+    @apply max-w-prose leading-relaxed;
+  }
+  .konten-md > * + * {
+    @apply mt-4;
+  }
+  .konten-md h2 {
+    @apply mt-8 text-xl font-bold;
+  }
+  .konten-md h3 {
+    @apply mt-6 text-lg font-bold;
+  }
+  .konten-md a {
+    @apply text-terracotta-dark underline underline-offset-4;
+  }
+  .konten-md ul {
+    @apply list-disc pl-6;
+  }
+  .konten-md ol {
+    @apply list-decimal pl-6;
+  }
+  .konten-md li + li {
+    @apply mt-1;
+  }
+  .konten-md blockquote {
+    @apply border-l-4 border-gold pl-4 italic;
+  }
+  .konten-md img {
+    @apply rounded-lg;
+  }
+}

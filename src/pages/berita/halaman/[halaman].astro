@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JudulHalaman from '../../../components/JudulHalaman.astro';
+import DaftarBerita from '../../../components/DaftarBerita.astro';
+import { beritaTerurut, halamanLanjutan } from '../../../lib/konten';
+
+export const getStaticPaths = (async () => {
+  const berita = await beritaTerurut();
+  return halamanLanjutan(berita.length).map((n) => ({ params: { halaman: String(n) }, props: { berita, n } }));
+}) satisfies GetStaticPaths;
+
+const { berita, n } = Astro.props;
+---
+
+<BaseLayout title={`Berita – Halaman ${n}`}>
+  <JudulHalaman judul="Berita" />
+  <DaftarBerita berita={berita} halaman={n} dasar="/berita/" />
+</BaseLayout>

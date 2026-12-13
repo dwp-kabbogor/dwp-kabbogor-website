@@ -1,0 +1,41 @@
+---
+/*
+ * Agenda kegiatan berupa DAFTAR (§2.2), dipisah "Akan Datang" dan "Sudah Lewat".
+ * Pengelompokan di bawah memakai tanggal saat build (fallback tanpa JS);
+ * skrip src/scripts/agenda.ts menghitung ulang di browser.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JudulHalaman from '../../components/JudulHalaman.astro';
+import AgendaItem from '../../components/AgendaItem.astro';
+import { agendaTerurut, belumLewat } from '../../lib/konten';
+import { hariIniWIB } from '../../lib/tanggal';
+
+const semua = await agendaTerurut();
+const hariIni = hariIniWIB();
+const akanDatang = semua.filter((a) => belumLewat(a.data.tanggal, hariIni));
+const sudahLewat = semua.filter((a) => !belumLewat(a.data.tanggal, hariIni)).reverse();
+---
+
+<BaseLayout title="Agenda" description="Agenda kegiatan Dharma Wanita Persatuan Kabupaten Bogor.">
+  <JudulHalaman judul="Agenda Kegiatan" />
+
+  <section aria-labelledby="judul-akan" class="max-w-3xl">
+    <h2 id="judul-akan" class="mb-4 text-xl font-bold">Akan Datang</h2>
+    <ul data-agenda="akan" class="space-y-3">
+      {akanDatang.map((a) => <AgendaItem agenda={a} />)}
+    </ul>
+    <p data-kosong="akan" hidden={akanDatang.length > 0}>Belum ada agenda yang akan datang.</p>
+  </section>
+
+  <section aria-labelledby="judul-lewat" class="mt-12 max-w-3xl">
+    <h2 id="judul-lewat" class="mb-4 text-xl font-bold">Sudah Lewat</h2>
+    <ul data-agenda="lewat" class="space-y-3">
+      {sudahLewat.map((a) => <AgendaItem agenda={a} />)}
+    </ul>
+    <p data-kosong="lewat" hidden={sudahLewat.length > 0}>Belum ada agenda yang sudah lewat.</p>
+  </section>
+
+  <script>
+    import '../../scripts/agenda';
+  </script>
+</BaseLayout>

@@ -21,5 +21,12 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Astro menyisipkan <script> < batas ini langsung ke HTML (inline).
+      // Nilai 0 = tidak pernah inline, sehingga CSP `script-src 'self'` (§8)
+      // tidak perlu 'unsafe-inline' atau hash. Juga mencegah aset kecil
+      // dijadikan data: URI.
+      assetsInlineLimit: 0,
+    },
   },
 });

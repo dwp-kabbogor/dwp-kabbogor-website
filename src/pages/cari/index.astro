@@ -1,0 +1,37 @@
+---
+/*
+ * Halaman pencarian (§2.2). Formulir memakai GET ke /cari/?q=...
+ * Penyaringan dilakukan oleh src/scripts/cari.ts terhadap /search-index.json.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JudulHalaman from '../../components/JudulHalaman.astro';
+---
+
+<BaseLayout title="Pencarian" description="Cari berita, prestasi, kegiatan, agenda, dan dokumen.">
+  <JudulHalaman judul="Pencarian" />
+
+  <form data-cari="form" action="/cari/" method="get" role="search" class="flex max-w-2xl flex-col gap-2 sm:flex-row">
+    <label for="kata-kunci" class="sr-only">Kata kunci</label>
+    <input
+      id="kata-kunci"
+      data-cari="input"
+      type="search"
+      name="q"
+      autocomplete="off"
+      placeholder="Ketik kata kunci, mis. bakti sosial"
+      class="min-w-0 flex-1 rounded border border-espresso/60 bg-white px-4 py-2"
+    />
+    <button type="submit" class="rounded bg-terracotta-dark px-5 py-2 font-semibold text-white hover:bg-espresso">Cari</button>
+  </form>
+
+  <noscript>
+    <p class="mt-4 max-w-2xl rounded bg-peach p-4">Pencarian memerlukan JavaScript. Silakan aktifkan JavaScript, atau telusuri melalui menu Berita, Prestasi, dan Foto Kegiatan.</p>
+  </noscript>
+
+  <p data-cari="status" role="status" aria-live="polite" class="mt-6 font-medium"></p>
+  <ol data-cari="hasil" class="mt-4 max-w-3xl space-y-3"></ol>
+
+  <script>
+    import '../../scripts/cari';
+  </script>
+</BaseLayout>
