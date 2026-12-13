@@ -1,0 +1,56 @@
+# Header keamanan Cloudflare Pages (CLAUDE.md §8)
+#
+# Aturan Cloudflare yang penting (developers.cloudflare.com/pages/configuration/headers/):
+# - Aturan diterapkan sesuai urutan di file ini.
+# - Header yang sama dari dua aturan yang cocok DIGABUNG dengan koma.
+#   Karena itu blok /admin/ memakai "! Content-Security-Policy" (lepas CSP dari /*)
+#   lalu memasang CSP-nya sendiri. Blok /admin/ HARUS tetap di bawah /*.
+# - Maks. 100 aturan, maks. 2.000 karakter per baris.
+
+# ------------------------------------------------------------------ Situs publik
+# Hasil build Astro tidak punya <script>/<style> inline (inlineStylesheets:
+# 'never', assetsInlineLimit: 0), jadi CSP bisa ketat tanpa 'unsafe-inline'.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Aset ber-hash dari Astro (nama file berubah setiap isinya berubah).
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ------------------------------------------------------------------ Admin (Decap CMS)
+# Kebutuhan yang DIVERIFIKASI dari bundle decap-cms 3.19.0 (Tahap 6):
+# - TANPA 'unsafe-eval': Decap 3.19.0 mendeteksi CSP tanpa eval dan hanya
+#   melewati validasi skema config.yml (peringatan di konsol). Validasi config
+#   dijalankan saat pengujian lokal (eval diizinkan), bukan di produksi.
+# - 'unsafe-inline' CSS: Emotion menyisipkan <style> saat runtime.
+# - blob:              : pratinjau foto/media (diunduh lewat API lalu jadi blob URL).
+# - avatars.githubusercontent.com : foto profil admin di pojok kanan atas.
+# - api.github.com     : backend GitHub (baca/tulis konten).
+# - www.githubstatus.com : Decap mengecek status layanan GitHub.
+# - origin OAuth Worker: GANTI "GANTI-NAMA-AKUN" bersamaan dengan base_url di
+#   public/admin/config.yml. (Login memakai popup + postMessage, bukan fetch.)
+# Skrip tetap hanya dari 'self' (decap-cms.js lokal); tidak ada skrip inline.
+# COOP tidak dipasang di admin: nilai same-origin memutus window.opener popup login.
+/admin/*
+  ! Content-Security-Policy
+  ! Cross-Origin-Opener-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://www.githubstatus.com https://dwp-kabbogor-oauth.GANTI-NAMA-AKUN.workers.dev; media-src 'self' blob:; object-src 'none'; frame-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
+# Dokumentasi Cloudflare tidak menegaskan apakah /admin/* juga mencocokkan
+# /admin/ (halaman index). Blok ini memastikannya; pola "lepas lalu pasang"
+# tetap menghasilkan satu nilai walau kedua blok cocok.
+/admin/
+  ! Content-Security-Policy
+  ! Cross-Origin-Opener-Policy
+  ! X-Robots-Tag
+  ! Cache-Control
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://www.githubstatus.com https://dwp-kabbogor-oauth.GANTI-NAMA-AKUN.workers.dev; media-src 'self' blob:; object-src 'none'; frame-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
