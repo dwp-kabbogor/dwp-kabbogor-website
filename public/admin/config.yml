@@ -1,0 +1,312 @@
+# Konfigurasi Decap CMS 3.19.0 — Website DWP Kabupaten Bogor
+# Model konten harus sama dengan skema di src/content.config.ts (CLAUDE.md §4).
+# Bila mengubah field di sini, ubah juga skemanya (dan sebaliknya).
+
+backend:
+  name: github
+  repo: dwp-kabbogor/dwp-kabbogor-website
+  branch: main
+  # URL OAuth Worker (§7). GANTI "GANTI-NAMA-AKUN" dengan subdomain workers.dev
+  # akun Cloudflare setelah Worker dwp-kabbogor-oauth dibuat.
+  base_url: https://dwp-kabbogor-oauth.GANTI-NAMA-AKUN.workers.dev
+  auth_endpoint: auth
+  commit_messages:
+    create: 'CMS: buat {{collection}} "{{slug}}"'
+    update: 'CMS: ubah {{collection}} "{{slug}}"'
+    delete: 'CMS: hapus {{collection}} "{{slug}}"'
+    uploadMedia: 'CMS: unggah "{{path}}"'
+    deleteMedia: 'CMS: hapus "{{path}}"'
+
+# Hanya admin; simpan = langsung terbit (§1, §7).
+publish_mode: simple
+
+# Locale Indonesia ('id') TIDAK tersedia di bundle 3.19.0 → pakai 'en' (§7).
+locale: en
+
+site_url: https://dwp-kabbogor.pages.dev
+display_url: https://dwp-kabbogor.pages.dev
+
+# Folder media global: hanya dipakai tab "Media" bawaan. Setiap field foto/PDF
+# di bawah menetapkan foldernya sendiri. Foto TIDAK diunggah lewat tab ini.
+media_folder: public/dokumen
+public_folder: /dokumen
+
+collections:
+  # ------------------------------------------------------------------ Berita
+  - name: berita
+    label: Berita
+    label_singular: Berita
+    description: Berita kegiatan. Foto wajib dikompres dulu di squoosh.app (maks. 1 MB per foto).
+    folder: src/content/berita
+    create: true
+    path: '{{slug}}/index'
+    media_folder: ''   # foto disimpan di folder yang sama dengan entri (§4.1)
+    public_folder: ''
+    extension: md
+    format: frontmatter
+    summary: '{{title}} — {{date | date(''DD/MM/YYYY'')}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Judul, name: title, widget: string }
+      - &field_tanggal
+        label: Tanggal
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: DD/MM/YYYY
+        time_format: false
+        picker_utc: true
+        default: '{{now}}'
+      - label: Kategori
+        name: kategori
+        widget: relation
+        collection: kategori
+        value_field: slug
+        search_fields: [nama]
+        display_fields: [nama]
+        hint: Kategori baru bisa ditambahkan di menu "Kategori Berita".
+      - label: Foto Sampul
+        name: cover
+        widget: object
+        fields:
+          - &field_foto
+            label: Foto
+            name: src
+            widget: image
+            choose_url: false
+            media_library:
+              config:
+                max_file_size: 1048576 # 1 MB (§5), dicek sebelum unggah
+            pattern: ['\.(jpe?g|png|webp)$', 'Format foto harus JPG, PNG, atau WebP']
+            hint: 'Maks. 1 MB. Kompres dulu di squoosh.app (lihat Panduan Admin).'
+          - &field_alt
+            label: Keterangan foto (untuk pembaca layar)
+            name: alt
+            widget: string
+            hint: 'Jelaskan isi foto dalam satu kalimat, mis. "Ketua menyerahkan bantuan kepada warga".'
+      - label: Galeri Foto
+        name: galeri
+        widget: list
+        required: false
+        label_singular: Foto
+        summary: '{{fields.alt}}'
+        fields: [*field_foto, *field_alt]
+      - label: Ringkasan
+        name: ringkasan
+        widget: text
+        hint: Satu atau dua kalimat. Tampil di daftar berita dan hasil pencarian.
+      - &field_isi
+        label: Isi
+        name: body
+        widget: markdown
+        modes: [rich_text, raw]
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [] # tanpa sisip gambar/kode di isi; foto lewat field Galeri
+
+  # ------------------------------------------------------------------ Kategori
+  - name: kategori
+    label: Kategori Berita
+    label_singular: Kategori
+    folder: src/content/kategori
+    create: true
+    extension: yml
+    format: yml
+    identifier_field: nama
+    slug: '{{fields.slug}}'
+    summary: '{{nama}} ({{slug}})'
+    fields:
+      - { label: Nama kategori, name: nama, widget: string }
+      - label: Slug (bagian alamat web)
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Hanya huruf kecil, angka, dan tanda hubung. Contoh: kegiatan-sosial']
+        hint: 'Contoh: kegiatan-sosial. Jangan diubah setelah kategori dipakai berita.'
+
+  # ------------------------------------------------------------------ Prestasi
+  - name: prestasi
+    label: Prestasi
+    label_singular: Prestasi
+    folder: src/content/prestasi
+    create: true
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: ''
+    extension: md
+    format: frontmatter
+    summary: '{{title}} — {{date | date(''DD/MM/YYYY'')}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Judul, name: title, widget: string }
+      - *field_tanggal
+      - { label: Tingkat, name: tingkat, widget: string, required: false, hint: 'Opsional, mis. Kabupaten, Provinsi, Nasional.' }
+      - label: Foto
+        name: foto
+        widget: list
+        min: 1
+        label_singular: Foto
+        summary: '{{fields.alt}}'
+        hint: Foto pertama dipakai sebagai foto utama.
+        fields: [*field_foto, *field_alt]
+      - { label: Ringkasan, name: ringkasan, widget: text }
+      - *field_isi
+
+  # ------------------------------------------------------------------ Foto Kegiatan
+  - name: kegiatan
+    label: Foto Kegiatan
+    label_singular: Kegiatan
+    folder: src/content/kegiatan
+    create: true
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: ''
+    extension: md
+    format: frontmatter
+    summary: '{{title}} — {{date | date(''DD/MM/YYYY'')}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Judul kegiatan, name: title, widget: string }
+      - *field_tanggal
+      - { label: Lokasi, name: lokasi, widget: string }
+      - label: Foto
+        name: foto
+        widget: list
+        min: 1
+        max: 10
+        label_singular: Foto
+        summary: '{{fields.alt}}'
+        hint: Sekitar 5 foto per kegiatan (maks. 10). Foto pertama menjadi sampul.
+        fields: [*field_foto, *field_alt]
+      - { label: Keterangan, name: keterangan, widget: text, required: false }
+
+  # ------------------------------------------------------------------ Agenda
+  - name: agenda
+    label: Agenda
+    label_singular: Agenda
+    description: Status "Akan Datang"/"Sudah Lewat" dihitung otomatis dari tanggal.
+    folder: src/content/agenda
+    create: true
+    extension: yml
+    format: yml
+    summary: '{{title}} — {{tanggal | date(''DD/MM/YYYY'')}}'
+    sortable_fields: [tanggal, title]
+    fields:
+      - { label: Nama acara, name: title, widget: string }
+      - <<: *field_tanggal
+        name: tanggal
+        default: ''
+      - { label: Waktu, name: waktu, widget: string, required: false, hint: 'Opsional, mis. 09.00–12.00 WIB.' }
+      - { label: Tempat, name: tempat, widget: string }
+      - { label: Keterangan, name: keterangan, widget: text, required: false }
+
+  # ------------------------------------------------------------------ Dokumen
+  - name: dokumen
+    label: Dokumen (PDF)
+    label_singular: Dokumen
+    description: Hanya PDF, maksimal 2 MB per file.
+    folder: src/content/dokumen
+    create: true
+    extension: yml
+    format: yml
+    summary: '{{title}} — {{tanggal | date(''DD/MM/YYYY'')}}'
+    sortable_fields: [tanggal, title]
+    fields:
+      - { label: Judul dokumen, name: title, widget: string }
+      - <<: *field_tanggal
+        name: tanggal
+      - label: File PDF
+        name: file
+        widget: file
+        choose_url: false
+        media_folder: /public/dokumen # PDF disimpan di public/dokumen/ (§4.1)
+        public_folder: /dokumen
+        media_library:
+          config:
+            max_file_size: 2097152 # 2 MB (§5)
+        pattern: ['\.pdf$', 'File harus berformat PDF']
+        hint: 'Hanya PDF, maks. 2 MB. Beri nama file tanpa spasi, mis. program-kerja-2027.pdf.'
+      - { label: Deskripsi, name: deskripsi, widget: text, required: false }
+
+  # ------------------------------------------------------------------ Halaman tetap
+  - name: halaman
+    label: Halaman & Pengaturan
+    delete: false
+    files:
+      - name: beranda
+        label: Beranda
+        file: src/content/beranda/beranda.yml
+        media_folder: ''
+        public_folder: ''
+        fields:
+          - label: Foto Hero (slider)
+            name: hero
+            widget: list
+            min: 1
+            label_singular: Foto
+            summary: '{{fields.alt}}'
+            fields:
+              - *field_foto
+              - *field_alt
+              - { label: Keterangan di bawah foto, name: caption, widget: string, required: false }
+          - { label: Sambutan singkat, name: sambutan_singkat, widget: text }
+
+      - name: profil
+        label: Profil
+        file: src/content/profil/profil.yml
+        media_folder: ''
+        public_folder: ''
+        fields:
+          - { label: Visi, name: visi, widget: text }
+          - label: Misi
+            name: misi
+            widget: list
+            min: 1
+            label_singular: Butir misi
+            field: { label: Butir misi, name: butir, widget: text }
+          - label: Struktur Organisasi
+            name: struktur
+            widget: object
+            fields:
+              - label: Bagan struktur
+                name: bagan
+                widget: object
+                required: false
+                fields: [*field_foto, *field_alt]
+              - label: Daftar pengurus
+                name: pengurus
+                widget: list
+                required: false
+                label_singular: Pengurus
+                summary: '{{fields.jabatan}}: {{fields.nama}}'
+                fields:
+                  - { label: Jabatan, name: jabatan, widget: string }
+                  - { label: Nama, name: nama, widget: string }
+          - label: Sambutan Ketua
+            name: sambutan_ketua
+            widget: object
+            fields:
+              - label: Foto ketua
+                name: foto
+                widget: object
+                required: false
+                fields: [*field_foto, *field_alt]
+              - { label: Nama, name: nama, widget: string }
+              - { label: Jabatan, name: jabatan, widget: string }
+              - { label: Teks sambutan, name: teks, widget: text }
+
+      - name: pengaturan
+        label: Pengaturan Situs
+        file: src/content/pengaturan/pengaturan.yml
+        fields:
+          - { label: Nama situs, name: nama_situs, widget: string }
+          - { label: Alamat, name: alamat, widget: text, required: false }
+          - { label: Email, name: email, widget: string, required: false, pattern: ['^$|^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Format email tidak valid'] }
+          - { label: Telepon, name: telepon, widget: string, required: false }
+          - label: Media sosial
+            name: media_sosial
+            widget: list
+            required: false
+            label_singular: Akun
+            summary: '{{fields.platform}}'
+            fields:
+              - { label: Platform, name: platform, widget: string, hint: 'Mis. Instagram, Facebook, YouTube.' }
+              - { label: URL, name: url, widget: string, pattern: ['^https://', 'URL harus diawali https://'] }

@@ -30,6 +30,16 @@ const fileTunggal = (koleksi: string) =>
 
 const teksWajib = (label: string) => z.string().trim().min(1, `${label} wajib diisi`);
 
+/**
+ * Decap menyimpan field opsional yang dikosongkan sebagai "" atau objek kosong
+ * ({ src: '', alt: '' }). Ubah keduanya menjadi `undefined` agar dianggap "tidak diisi".
+ */
+const kosongJadiUndefined = (v: unknown) => {
+  if (v === '' || v === null) return undefined;
+  if (typeof v === 'object' && !Array.isArray(v) && !(v as { src?: unknown }).src) return undefined;
+  return v;
+};
+
 /* ---------------------------------------------------------------- koleksi berulang */
 
 const kategori = defineCollection({
@@ -140,13 +150,19 @@ const profil = defineCollection({
       visi: teksWajib('Visi'),
       misi: z.array(teksWajib('Butir misi')).min(1),
       struktur: z.object({
-        bagan: z.object({ src: image(), alt: teksWajib('Teks alternatif bagan') }).optional(),
+        bagan: z.preprocess(
+          kosongJadiUndefined,
+          z.object({ src: image(), alt: teksWajib('Teks alternatif bagan') }).optional(),
+        ),
         pengurus: z
           .array(z.object({ jabatan: teksWajib('Jabatan'), nama: teksWajib('Nama') }))
           .default([]),
       }),
       sambutan_ketua: z.object({
-        foto: z.object({ src: image(), alt: teksWajib('Teks alternatif foto') }).optional(),
+        foto: z.preprocess(
+          kosongJadiUndefined,
+          z.object({ src: image(), alt: teksWajib('Teks alternatif foto') }).optional(),
+        ),
         nama: teksWajib('Nama ketua'),
         jabatan: teksWajib('Jabatan'),
         teks: teksWajib('Teks sambutan'),
@@ -159,7 +175,7 @@ const pengaturan = defineCollection({
   schema: z.object({
     nama_situs: teksWajib('Nama situs'),
     alamat: z.string().trim().optional(),
-    email: z.email('Format email tidak valid').optional(),
+    email: z.preprocess(kosongJadiUndefined, z.email('Format email tidak valid').optional()),
     telepon: z.string().trim().optional(),
     media_sosial: z
       .array(z.object({ platform: teksWajib('Nama platform'), url: z.url('URL tidak valid') }))
