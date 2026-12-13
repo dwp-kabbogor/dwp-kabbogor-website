@@ -1,17 +1,14 @@
 ---
-title: "[Contoh] Bakti Sosial Akhir Tahun"
+title: Kegiatan Lomba Kabaret Dharma Wanita Persatuan di Bandung
 date: 2026-12-08
-kategori: kegiatan-sosial
+kategori: organisasi
 cover:
-  src: cover.jpg
+  src: 3.jpeg
   alt: Pengurus membagikan paket sembako kepada warga
 galeri:
-  - src: galeri-1.jpg
-    alt: Warga mengantre dengan tertib di halaman balai desa
-  - src: galeri-2.jpg
-    alt: Relawan menyiapkan paket bantuan
-ringkasan: Contoh berita. Pengurus membagikan paket bantuan kepada warga sebagai
-  penutup kegiatan tahun ini.
+  - src: 2.jpeg
+    alt: Foto bersama dengan anggota lomba kabaret.
+ringkasan: Contoh berita. Kegiatan lomba kabaret Dharma Wanita Persatuan.
 ---
 
 Ini adalah **berita contoh** untuk menguji tampilan situs. Isi berita yang sebenarnya akan ditulis admin melalui CMS.
