@@ -10,6 +10,8 @@ backend:
   # akun Cloudflare setelah Worker dwp-kabbogor-oauth dibuat.
   base_url: https://dwp-kabbogor-oauth.GANTI-NAMA-AKUN.workers.dev
   auth_endpoint: auth
+  # Scope tersempit untuk repo publik (§7). Worker juga memaksakan nilai ini.
+  auth_scope: public_repo
   commit_messages:
     create: 'CMS: buat {{collection}} "{{slug}}"'
     update: 'CMS: ubah {{collection}} "{{slug}}"'
