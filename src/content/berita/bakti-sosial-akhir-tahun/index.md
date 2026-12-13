@@ -3,7 +3,7 @@ title: "[Contoh] Bakti Sosial Akhir Tahun"
 date: 2026-12-08
 kategori: kegiatan-sosial
 cover:
-  src: blooming.jpg
+  src: cover.jpg
   alt: Pengurus membagikan paket sembako kepada warga
 galeri:
   - src: galeri-1.jpg
