@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112" width="100" height="112" role="img" aria-label="LOGO DWP">
-  <!-- Placeholder sementara. Ganti dengan logo resmi; lihat src/components/Logo.astro -->
-  <path d="M50 4 L94 18 V54 C94 80 74 98 50 108 C26 98 6 80 6 54 V18 Z" fill="#F6B89E" stroke="#BC532A" stroke-width="4"/>
-  <path d="M50 14 L84 25 V54 C84 74 69 88 50 97 C31 88 16 74 16 54 V25 Z" fill="none" stroke="#C59B27" stroke-width="2"/>
-  <text x="50" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#2C2623">LOGO</text>
-  <text x="50" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#2C2623">DWP</text>
-</svg>

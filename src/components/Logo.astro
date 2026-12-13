@@ -2,22 +2,22 @@
 /*
  * Logo.astro — SATU-SATUNYA tempat logo dirujuk (header, footer, dll.).
  *
- * CARA MENGGANTI DENGAN LOGO RESMI:
- * 1. Simpan file logo di folder src/assets/logo/ dengan nama
- *    `logo-dwp.svg` (disarankan) atau `logo-dwp.png`
- *    (PNG minimal 256 px tingginya, latar transparan).
- * 2. Ubah baris import di bawah, contoh:
- *      import logoFile from '../assets/logo/logo-dwp.svg';
- *    atau
- *      import logoFile from '../assets/logo/logo-dwp.png';
- * 3. Jalankan `npm run build` untuk memastikan tidak ada error.
- * 4. (Opsional) hapus logo-placeholder.svg.
+ * Logo resmi terpasang: src/assets/logo/logo-dwp.png (512x512, latar transparan).
+ * Dibuat dari file kiriman Codes: latar kotak-kotak palsu dibuang dengan masker
+ * lingkaran dan bentuk yang sedikit lonjong dikembalikan bulat.
+ * Favicon (public/favicon.ico, public/apple-touch-icon.png) dibuat dari file yang sama.
+ *
+ * CARA MENGGANTI LOGO:
+ * 1. Simpan file baru di src/assets/logo/ (SVG disarankan; PNG minimal 256 px,
+ *    latar transparan ASLI, bukan gambar kotak-kotak).
+ * 2. Ubah baris import di bawah, mis. `import logoFile from '../assets/logo/logo-dwp.svg';`
+ * 3. Buat ulang favicon dari file baru (lihat BaseLayout.astro), lalu `npm run build`.
  *
  * Tidak ada perubahan lain yang diperlukan. Rasio lebar/tinggi diambil
  * otomatis dari file, sehingga logo berbentuk apa pun tetap proporsional.
  */
 import { Image } from 'astro:assets';
-import logoFile from '../assets/logo/logo-placeholder.svg';
+import logoFile from '../assets/logo/logo-dwp.png';
 
 interface Props {
   /** Tinggi logo dalam piksel CSS. */
@@ -34,6 +34,7 @@ const width = Math.round((logoFile.width / logoFile.height) * height);
   alt="Logo Dharma Wanita Persatuan Kabupaten Bogor"
   width={width}
   height={height}
+  densities={[1, 2]}
   class={className}
   loading="eager"
 />
