@@ -1,8 +1,9 @@
-visi: "[Contoh] Teks visi organisasi. Ganti dengan visi resmi melalui CMS."
+visi: "Menjadi organisasi istri pegawai Aparatur Sipil Negara (ASN) yang profesional untuk memperkuat peran serta perempuan dalam pembangunan bangsa."
 misi:
-  - "[Contoh] Butir misi pertama."
-  - "[Contoh] Butir misi kedua."
-  - "[Contoh] Butir misi ketiga."
+  - "Pengembangan Sumber Daya Manusia (SDM). Mengembangkan kualitas SDM anggota DWP agar kompeten dan berwawasan global."
+  - "Peningkatan Kesejahteraan. Menyejahterakan anggota, keluarga, dan masyarakat secara demokratis melalui tiga bidang utama: Bidang Pendidikan, Bidang Ekonomi, dan Bidang Sosial Budaya."
+  - "Kolaborasi Multipihak. Meningkatkan kerja sama dan sinergi dengan berbagai pihak (termasuk perangkat daerah Pemkab Bogor) dalam pelaksanaan program kerja."
+  - "Pengembangan Sistem Informasi. Mengembangkan sistem informasi manajemen DWP secara terintegrasi berbasis data."
 struktur:
   bagan:
     src: bagan-struktur.jpg
