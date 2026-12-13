@@ -1,0 +1,26 @@
+visi: "[Contoh] Teks visi organisasi. Ganti dengan visi resmi melalui CMS."
+misi:
+  - "[Contoh] Butir misi pertama."
+  - "[Contoh] Butir misi kedua."
+  - "[Contoh] Butir misi ketiga."
+struktur:
+  bagan:
+    src: bagan-struktur.jpg
+    alt: Bagan struktur organisasi (contoh)
+  pengurus:
+    - jabatan: Ketua
+      nama: Nama Ketua (contoh)
+    - jabatan: Wakil Ketua
+      nama: Nama Wakil Ketua (contoh)
+    - jabatan: Sekretaris
+      nama: Nama Sekretaris (contoh)
+    - jabatan: Bendahara
+      nama: Nama Bendahara (contoh)
+sambutan_ketua:
+  foto:
+    src: foto-ketua.jpg
+    alt: Foto ketua (contoh)
+  nama: Nama Ketua (contoh)
+  jabatan: Ketua DWP Kabupaten Bogor
+  teks: >-
+    [Contoh] Teks sambutan ketua. Ganti dengan sambutan resmi melalui CMS.

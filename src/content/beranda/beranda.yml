@@ -1,0 +1,12 @@
+hero:
+  - src: hero-1.jpg
+    alt: Pengurus berfoto bersama di depan sekretariat
+    caption: "[Contoh] Keterangan foto hero pertama"
+  - src: hero-2.jpg
+    alt: Anggota mengikuti kegiatan sosial
+    caption: "[Contoh] Keterangan foto hero kedua"
+  - src: hero-3.jpg
+    alt: Suasana rapat pengurus
+sambutan_singkat: >-
+  [Contoh] Selamat datang di situs Dharma Wanita Persatuan Kabupaten Bogor.
+  Teks ini adalah sambutan singkat contoh yang nantinya diganti admin melalui CMS.

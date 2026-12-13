@@ -8,14 +8,15 @@
  */
 import Logo from './Logo.astro';
 import { menuUtama, isAktif } from '../lib/navigasi';
-import { situs } from '../lib/situs';
+import { getPengaturan } from '../lib/situs';
 
 const pathname = Astro.url.pathname;
+const { nama_situs } = await getPengaturan();
 ---
 
 <header class="border-b-2 border-gold bg-ivory">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-    <a href="/" class="flex items-center gap-3 no-underline" aria-label={`${situs.nama} — Beranda`}>
+    <a href="/" class="flex items-center gap-3 no-underline" aria-label={`${nama_situs} — Beranda`}>
       <Logo height={48} />
       <span class="leading-tight">
         <span class="block text-sm font-semibold sm:text-base">Dharma Wanita Persatuan</span>
