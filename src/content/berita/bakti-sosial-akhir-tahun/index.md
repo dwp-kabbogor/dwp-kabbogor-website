@@ -8,12 +8,12 @@ cover:
 galeri:
   - src: 2.jpeg
     alt: Foto bersama dengan anggota lomba kabaret.
-ringkasan: Contoh berita. Kegiatan lomba kabaret Dharma Wanita Persatuan.
+  - src: 4.jpeg
+    alt: Grup Kabaret DWP Kabupaten Bogor
+ringkasan: Ke tujuh wanita hebat ini diperankan oleh Yukki Bayu sebagai Ibu
+  Ketua, Heny Riza sebagai Ibu Mimin (Iteung), Titi Iin sebagai Jeng Ratih, Hanu
+  Indra sebagai Ibu Ratna, Vinnie Desirwan sebagai Ibu Cucu, Wirdha Tian sebagai
+  Jeng Dewi, dan Risa Kiki sebagai Ibu Ida.
 ---
 
-Ini adalah **berita contoh** untuk menguji tampilan situs. Isi berita yang sebenarnya akan ditulis admin melalui CMS.
-
-Paragraf kedua menunjukkan bagaimana teks panjang ditampilkan. Admin dapat memakai **huruf tebal**, *miring*, daftar, dan tautan.
-
-- Butir daftar pertama
-- Butir daftar kedua
+Grup Kabaret DWP Kabupaten Bogor Raih Juarah Harapan 1 dalam Lomba Kabaret yang digelar oleh DWP Provinsi Jawa Barat
