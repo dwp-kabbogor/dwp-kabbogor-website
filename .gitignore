@@ -1,0 +1,20 @@
+# Dependency
+node_modules/
+
+# Hasil build Astro
+dist/
+.astro/
+
+# Environment dan secret (jangan pernah di-commit)
+.env
+.env.*
+
+# Pengaturan Claude Code lokal per pengguna
+.claude/settings.local.json
+
+# Log
+npm-debug.log*
+
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db

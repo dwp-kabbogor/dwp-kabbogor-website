@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm add *)",
+      "Bash(npm update *)",
+      "Bash(npm ci *)",
+      "Bash(npm exec *)",
+      "Bash(npm create *)",
+      "Bash(npm init *)",
+      "Bash(npm pack *)",
+      "Bash(npx *)",
+      "Bash(pnpm *)",
+      "Bash(yarn *)",
+      "Bash(bun *)",
+      "Bash(bunx *)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(git push *)"
+    ],
+    "deny": [
+      "Bash(curl * | *sh*)",
+      "Bash(wget * | *sh*)",
+      "Bash(sudo npm *)"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "dwp-kabbogor-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Website Dharma Wanita Persatuan (DWP) Kabupaten Bogor",
+  "engines": {
+    "node": ">=26",
+    "npm": ">=11.10"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  }
+}
