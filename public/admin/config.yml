@@ -239,16 +239,20 @@ collections:
         media_folder: ''
         public_folder: ''
         fields:
-          - label: Foto Hero (slider)
+          - label: Foto Hero (carousel)
             name: hero
             widget: list
             min: 1
             label_singular: Foto
             summary: '{{fields.alt}}'
+            hint: >-
+              Foto berganti otomatis tiap 5 detik (pengunjung bisa klik panah, titik, atau Jeda).
+              Urutan di sini = urutan tampil. Pakai foto mendatar (landscape): tampil terpotong
+              rasio lebar ±16:7, jadi letakkan objek penting di tengah foto.
             fields:
               - *field_foto
               - *field_alt
-              - { label: Keterangan di bawah foto, name: caption, widget: string, required: false }
+              - { label: Keterangan di bawah foto, name: caption, widget: string, required: false, hint: 'Opsional. Tampil di bar gelap di bawah foto.' }
           - { label: Sambutan singkat, name: sambutan_singkat, widget: text }
 
       - name: profil
