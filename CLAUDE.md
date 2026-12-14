@@ -452,6 +452,7 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 - Jika `node -v` masih v20, awali perintah dengan `. ~/.nvm/nvm.sh && nvm use >/dev/null &&`.
 - Matikan hanya proses yang dijalankan Claude sendiri. Port 4321–4322 bisa sedang dipakai `npm run dev` milik Codes.
 - Satu commit per perubahan, ditutup trailer `Co-Authored-By`. Push hanya oleh Codes atau atas izinnya.
+- **Batas peran:** Claude hanya mengubah desain dan logika situs. Konten yang diisi admin lewat CMS (`src/content/`) diperbaiki admin sendiri; Claude cukup melaporkan masalah konten yang ditemukan.
 
 ### 14.7 Tertunda dan menunggu keputusan Codes
 1. **`media_processing` Decap** (resize dan hapus EXIF/GPS sebelum upload): **JANGAN diaktifkan** tanpa persetujuan eksplisit.
@@ -459,11 +460,5 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 3. **Konfirmasi tambahan buatan Claude:** `robots.txt` dan halaman 404. Tombol "Cari" sudah dikonfirmasi.
 4. **Usulan pembaruan catatan §6.3:** esbuild → rolldown; tambahkan `@rolldown/binding`, `@astrojs/compiler-binding`, dan satteri.
 5. **Data kontak asli** masih contoh: email, telepon, dan Instagram di `pengaturan.yml`. Akan diisi nanti.
-6. **Konten berita kabaret** (`src/content/berita/bakti-sosial-akhir-tahun/`). Judul yang terulang sudah diperbaiki admin. Sisanya:
-   - spasi di akhir judul;
-   - alt sampul masih "Pengurus membagikan paket sembako…", padahal fotonya menampilkan rombongan memegang piala;
-   - slug/URL tidak sesuai isi. Mengganti slug akan mengubah URL;
-   - sumber atau izin artikel belum dicantumkan.
-
-   Belum jelas siapa yang memperbaiki, Claude atau admin.
+6. **Konten berita kabaret:** sisa perbaikan (spasi judul, alt sampul, slug, sumber artikel) **diurus admin**, bukan Claude (§14.6).
 7. **Build command yang mencetak versi npm** (§14.4 #9) disetujui. Perubahannya dilakukan Codes di dashboard Pages: `node -v && npm -v && npm ci && npm run build`.
