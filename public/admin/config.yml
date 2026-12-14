@@ -257,6 +257,15 @@ collections:
               - *field_foto
               - *field_alt
               - { label: Keterangan di bawah foto, name: caption, widget: string, required: false, hint: 'Opsional. Tampil di bar gelap di bawah foto.' }
+              - label: Tautan saat foto diklik
+                name: tautan
+                widget: string
+                required: false
+                pattern: ['^$|^(/[^/\s]\S*|/|https://\S+)$', 'Harus diawali "/" (halaman di situs ini) atau "https://", tanpa spasi']
+                hint: >-
+                  Opsional. Kosongkan bila foto tidak perlu bisa diklik. Untuk halaman di situs ini,
+                  buka halamannya lalu salin alamat dari browser, mis. https://dwp-kabbogor.pages.dev/berita/nama-berita/
+                  (boleh juga ditulis /berita/nama-berita/).
           - { label: Sambutan singkat, name: sambutan_singkat, widget: text }
 
       - name: profil

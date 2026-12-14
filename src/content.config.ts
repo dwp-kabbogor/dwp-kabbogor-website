@@ -136,6 +136,19 @@ const beranda = defineCollection({
             src: image(),
             alt: teksWajib('Teks alternatif foto'),
             caption: z.string().trim().optional(),
+            // Opsional: foto bisa diklik. Alamat di situs ini (diawali "/", bukan "//")
+            // atau alamat lengkap https://. Nilai lain (javascript:, http:) ditolak.
+            tautan: z.preprocess(
+              kosongJadiUndefined,
+              z
+                .string()
+                .trim()
+                .regex(
+                  /^(\/(?!\/)\S*|https:\/\/\S+)$/,
+                  'Tautan harus diawali "/" (halaman di situs ini) atau "https://"',
+                )
+                .optional(),
+            ),
           }),
         )
         .min(1, 'Minimal satu foto hero')
