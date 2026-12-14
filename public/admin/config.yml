@@ -90,8 +90,10 @@ collections:
         name: galeri
         widget: list
         required: false
+        max: 6
         label_singular: Foto
         summary: '{{fields.alt}}'
+        hint: Opsional, maks. 6 foto. Dokumentasi lengkap taruh di menu "Foto Kegiatan".
         fields: [*field_foto, *field_alt]
       - label: Ringkasan
         name: ringkasan
@@ -145,9 +147,10 @@ collections:
         name: foto
         widget: list
         min: 1
+        max: 3
         label_singular: Foto
         summary: '{{fields.alt}}'
-        hint: Foto pertama dipakai sebagai foto utama.
+        hint: 1–3 foto (mis. penyerahan, piala, sertifikat). Foto pertama dipakai sebagai foto utama.
         fields: [*field_foto, *field_alt]
       - { label: Ringkasan, name: ringkasan, widget: text }
       - *field_isi
@@ -176,7 +179,7 @@ collections:
         max: 10
         label_singular: Foto
         summary: '{{fields.alt}}'
-        hint: Sekitar 5 foto per kegiatan (maks. 10). Foto pertama menjadi sampul.
+        hint: 1–10 foto, idealnya sekitar 5. Foto pertama menjadi sampul.
         fields: [*field_foto, *field_alt]
       - { label: Keterangan, name: keterangan, widget: text, required: false }
 
@@ -243,10 +246,11 @@ collections:
             name: hero
             widget: list
             min: 1
+            max: 5
             label_singular: Foto
             summary: '{{fields.alt}}'
             hint: >-
-              Foto berganti otomatis tiap 5 detik (pengunjung bisa klik panah, titik, atau Jeda).
+              1–5 foto (ideal 3). Berganti otomatis tiap 5 detik (pengunjung bisa klik panah, titik, atau Jeda).
               Urutan di sini = urutan tampil. Pakai foto mendatar (landscape): tampil terpotong
               rasio lebar ±16:7, jadi letakkan objek penting di tengah foto.
             fields:

@@ -63,7 +63,7 @@ const berita = defineCollection({
       date: z.coerce.date(),
       kategori: reference('kategori'),
       cover: foto,
-      galeri: z.array(foto).optional(),
+      galeri: z.array(foto).max(6, 'Galeri maksimal 6 foto').optional(),
       ringkasan: teksWajib('Ringkasan'),
     });
   },
@@ -77,7 +77,7 @@ const prestasi = defineCollection({
       title: teksWajib('Judul'),
       date: z.coerce.date(),
       tingkat: z.string().trim().optional(),
-      foto: z.array(foto).min(1, 'Minimal satu foto'),
+      foto: z.array(foto).min(1, 'Minimal satu foto').max(3, 'Maksimal 3 foto'),
       ringkasan: teksWajib('Ringkasan'),
     });
   },
@@ -138,7 +138,8 @@ const beranda = defineCollection({
             caption: z.string().trim().optional(),
           }),
         )
-        .min(1, 'Minimal satu foto hero'),
+        .min(1, 'Minimal satu foto hero')
+        .max(5, 'Maksimal 5 foto hero'),
       sambutan_singkat: teksWajib('Sambutan singkat'),
     }),
 });
