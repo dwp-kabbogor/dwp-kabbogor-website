@@ -24,8 +24,8 @@ const { nama_situs } = await getPengaturan();
       </span>
     </a>
 
-    <!-- Navigasi desktop (layar ≥ md) -->
-    <nav aria-label="Navigasi utama" class="hidden md:block">
+    <!-- Navigasi desktop (layar ≥ lg, 1024 px; di bawahnya 6 menu + Cari tidak muat satu baris) -->
+    <nav aria-label="Navigasi utama" class="hidden lg:block">
       <ul class="flex items-center gap-1">
         {menuUtama.map((item) => {
           const aktif = isAktif(item.href, pathname);
@@ -60,8 +60,8 @@ const { nama_situs } = await getPengaturan();
       </ul>
     </nav>
 
-    <!-- Navigasi mobile (layar < md) -->
-    <details class="group relative md:hidden">
+    <!-- Navigasi mobile/tablet (layar < lg) -->
+    <details class="group relative lg:hidden">
       <summary
         class="flex cursor-pointer list-none items-center gap-2 rounded border border-espresso px-3 py-2 font-medium [&::-webkit-details-marker]:hidden"
       >

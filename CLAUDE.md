@@ -399,7 +399,8 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
   - teks dan tautan biasa **wajib espresso** (12,04).
 - File yatim: dipilih **opsi pengaman build** saja. Foto dan PDF yatim **tidak** dihapus dari repo.
 - Foto hero bisa diklik: field opsional `tautan`, hanya menerima `/…` (bukan `//`) atau `https://…`. Divalidasi di `config.yml` (pattern) dan `content.config.ts` (regex).
-- Tombol "Cari" di header dikonfirmasi.
+- Tombol "Cari" di header, `robots.txt`, dan halaman 404 dikonfirmasi dan dipertahankan.
+- **Agenda masuk menu utama** (urutan terakhir) dan tidak lagi ada di kolom "Lainnya" footer. Menu desktop kini tampil mulai `lg` (1024 px), karena di 768 px enam menu + Cari tidak muat satu baris. Di bawah 1024 px dipakai tombol Menu.
 - Waktu publish CMS → situs tampil **tidak perlu diukur**.
 - Pengaturan repo (Wiki/Issues, Dependabot alerts) sudah dikerjakan Codes.
 
@@ -456,9 +457,7 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 
 ### 14.7 Tertunda dan menunggu keputusan Codes
 1. **`media_processing` Decap** (resize dan hapus EXIF/GPS sebelum upload): **JANGAN diaktifkan** tanpa persetujuan eksplisit.
-2. **Navigasi:** Agenda masuk menu utama atau tetap di footer. Panduan admin saat ini ditulis netral.
-3. **Konfirmasi tambahan buatan Claude:** `robots.txt` dan halaman 404. Tombol "Cari" sudah dikonfirmasi.
-4. **Usulan pembaruan catatan §6.3:** esbuild → rolldown; tambahkan `@rolldown/binding`, `@astrojs/compiler-binding`, dan satteri.
-5. **Data kontak asli** masih contoh: email, telepon, dan Instagram di `pengaturan.yml`. Akan diisi nanti.
-6. **Konten berita kabaret:** sisa perbaikan (spasi judul, alt sampul, slug, sumber artikel) **diurus admin**, bukan Claude (§14.6).
-7. **Build command yang mencetak versi npm** (§14.4 #9) disetujui. Perubahannya dilakukan Codes di dashboard Pages: `node -v && npm -v && npm ci && npm run build`.
+2. **Usulan pembaruan catatan §6.3:** esbuild → rolldown; tambahkan `@rolldown/binding`, `@astrojs/compiler-binding`, dan satteri.
+3. **Data kontak asli** masih contoh: email, telepon, dan Instagram di `pengaturan.yml`. Akan diisi nanti.
+4. **Konten berita kabaret:** sisa perbaikan (spasi judul, alt sampul, slug, sumber artikel) **diurus admin**, bukan Claude (§14.6).
+5. **Build command yang mencetak versi npm** (§14.4 #9) disetujui. Perubahannya dilakukan Codes di dashboard Pages: `node -v && npm -v && npm ci && npm run build`.
