@@ -444,6 +444,7 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
   - Sisa yatim per 14 Desember 2026: 17 foto contoh (entri kegiatan, prestasi, dan berita yang dihapus admin, ditambah `cover.jpg`, `galeri-1.jpg`, `galeri-2.jpg` di berita "bakti-sosial"), serta 2 PDF contoh (tidak terbit berkat pengaman).
 - **Animasi scroll vs minifier:** lightningcss menggabung `animation-timeline` ke shorthand `animation: … view()`, bentuk yang **diabaikan Chromium** (diuji di Edge 159). Karena itu `animation-timeline`/`-range` ditulis di aturan terpisah `[class~="…"]`. Jangan digabung kembali.
 - **`AgendaItem` tidak boleh berisi `<li>`:** `agenda.ts` memakai `li:not([hidden])` untuk pesan "Belum ada agenda".
+- **Cache tepi Cloudflare menyimpan file yang sudah dihapus.** Setelah pengaman build aktif, `contoh-program-kerja-2027.pdf` masih 200 (`cf-cache-status: HIT`, age ±30 jam), padahal deploy-nya sudah 404 (dicek dengan `?query` acak). Salinan cache hilang sendiri saat kedaluwarsa. Bila suatu saat ada file sensitif yang harus segera hilang, perhitungkan jeda ini.
 - **Rujukan kategori yang hilang tidak menggagalkan build.** Astro mencetak `[ERROR] Invalid content reference`, tetapi exit 0. Akibatnya berita tampil tanpa label kategori dan tidak muncul di filter kategori mana pun.
 - **Batas `max` daftar di Decap** baru dicek saat Publish; tombol Add tidak dikunci.
 - **Decap tidak menghapus media lama** saat foto diganti. File yang pernah di-commit tetap ada di riwayat Git (§5).
