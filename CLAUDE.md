@@ -357,7 +357,8 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 - **Tahap 10:** panduan admin sudah dibuat (nama tombol dicocokkan dengan teks locale `en` di bundle Decap 3.19.0), lalu **dihapus dari repo atas permintaan Codes** karena repo publik. Codes menyimpannya sendiri (termasuk versi PDF).
   - **Jangan menambahkan panduan atau dokumen internal ke repo lagi.**
   - Bila field CMS berubah, beri tahu Codes bahwa panduannya perlu diperbarui.
-  - Isi lamanya masih ada di riwayat Git publik (commit `1a2f936`). Isinya tidak memuat rahasia. Menghapusnya dari riwayat butuh force-push, yang diblokir ruleset.
+  - Isi lamanya masih ada di riwayat Git publik (commit `1a2f936`). Isinya tidak memuat rahasia.
+  - **Keputusan Codes (14 Des 2026): riwayat TIDAK ditulis ulang.** Alasannya: isinya tidak rahasia; penulisan ulang butuh force-push (diblokir ruleset) dan mengubah hash 13+ commit, termasuk commit CMS; GitHub tetap menyimpan commit lama sampai diminta lewat Support. Jangan menawarkan `filter-branch`/`filter-repo` untuk hal ini lagi.
 - Perubahan sesudah Tahap 9 atas permintaan Codes:
   - logo resmi dan favicon;
   - visi-misi resmi;
@@ -445,7 +446,7 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 - **CSP situs publik:** `build.inlineStylesheets: 'never'` dan `vite.build.assetsInlineLimit: 0`, sehingga tidak ada `<script>` atau `<style>` inline.
 - **Hapus entri lewat Decap hanya menghapus file teksnya.** Foto dan PDF tertinggal di repo.
   - **Pengaman build** (`pengamanDokumen()` di `astro.config.mjs`, hook `astro:build:done`): file dari `public/dokumen/` yang namanya tidak dirujuk satu pun file `.md`/`.yml` di `src/content/` dibuang dari `dist/dokumen/`, sehingga tidak terbit. Daftar diambil dari `public/dokumen/`, bukan `dist/dokumen/`, supaya halaman `/dokumen/index.html` tidak ikut terhapus. File di repo tidak disentuh.
-  - Sisa yatim per 14 Desember 2026: 17 foto contoh (entri kegiatan, prestasi, dan berita yang dihapus admin, ditambah `cover.jpg`, `galeri-1.jpg`, `galeri-2.jpg` di berita "bakti-sosial"), serta 2 PDF contoh (tidak terbit berkat pengaman).
+  - Sisa yatim per 14 Desember 2026: 17 foto contoh (entri kegiatan, prestasi, dan berita yang dihapus admin, ditambah `cover.jpg`, `galeri-1.jpg`, `galeri-2.jpg` di berita "bakti-sosial"), serta 2 PDF contoh. Kedua PDF itu kemudian dihapus admin lewat menu Media (commit CMS `89e28bd`, `9efc4ab`).
 - **Animasi scroll vs minifier:** lightningcss menggabung `animation-timeline` ke shorthand `animation: … view()`, bentuk yang **diabaikan Chromium** (diuji di Edge 159). Karena itu `animation-timeline`/`-range` ditulis di aturan terpisah `[class~="…"]`. Jangan digabung kembali.
 - **`AgendaItem` tidak boleh berisi `<li>`:** `agenda.ts` memakai `li:not([hidden])` untuk pesan "Belum ada agenda".
 - **Cache tepi Cloudflare menyimpan file yang sudah dihapus.** Setelah pengaman build aktif, `contoh-program-kerja-2027.pdf` masih 200 (`cf-cache-status: HIT`, age ±30 jam), padahal deploy-nya sudah 404 (dicek dengan `?query` acak). Salinan cache hilang sendiri saat kedaluwarsa. Bila suatu saat ada file sensitif yang harus segera hilang, perhitungkan jeda ini.
