@@ -410,7 +410,8 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
   - Font **Roboto** di-host sendiri di `src/assets/fonts/` (variable font latin, OFL; sumber dan SHA-256 di README-nya). Bukan paket npm.
   - Animasi CSS murni di `global.css`, aktif hanya bila `prefers-reduced-motion: no-preference`: View Transitions antarhalaman, `.muncul` (scroll), `.masuk`, `.garis-judul`, `.header-gulir`, `.menu-turun`.
   - Kartu: `kartu` (bertautan, terangkat saat hover) dan `kartuStatis` (informasi) di `src/lib/gaya.ts`, ditambah `tombolUtama` dan `tombolSekunder`.
-  - Header sticky + blur, menu berbentuk pil; footer espresso; pengurus Profil berupa kartu dengan inisial (bukan tabel).
+  - Header sticky + blur; footer espresso; pengurus Profil berupa kartu dengan inisial (bukan tabel).
+  - **Sudut:** seluruh situs memakai satu kelas `rounded-dwp` (token `--radius-dwp: 0.2rem` di `global.css`). Sempat dibuat siku penuh, lalu Codes meminta "agak rounded, .1 atau .2". Jangan memakai `rounded-lg`, `rounded-full`, dan sejenisnya.
   - Kontras baru: ivory 80%/espresso 9,56; ivory 70%/espresso 7,68; espresso 80%/putih 7,78; placeholder espresso 70%/putih 5,58; gold-dark/putih 4,81; terracotta-dark/putih 4,76.
 
 ### 14.4 Hasil `[VERIFIKASI]` (§12)

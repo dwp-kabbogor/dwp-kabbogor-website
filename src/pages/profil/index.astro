@@ -38,19 +38,19 @@ const bagian = [
     <ul class="flex flex-wrap gap-2">
       {bagian.map((b) => (
         <li>
-          <a href={b.href} class="inline-block bg-white px-4 py-2 text-sm font-semibold shadow-sm ring-1 ring-espresso/15 transition-colors hover:bg-peach">{b.label}</a>
+          <a href={b.href} class="inline-block rounded-dwp bg-white px-4 py-2 text-sm font-semibold shadow-sm ring-1 ring-espresso/15 transition-colors hover:bg-peach">{b.label}</a>
         </li>
       ))}
     </ul>
   </nav>
 
-  <section id="sambutan" aria-labelledby="judul-sambutan" class="masuk masuk-2 relative overflow-hidden bg-peach p-6 shadow-sm sm:p-10">
+  <section id="sambutan" aria-labelledby="judul-sambutan" class="masuk masuk-2 relative overflow-hidden rounded-dwp bg-peach p-6 shadow-sm sm:p-10">
     <span aria-hidden="true" class="pointer-events-none absolute -top-6 right-4 select-none font-serif text-[10rem] leading-none text-white/40">&ldquo;</span>
     <div class="relative">
       <h2 id="judul-sambutan" class="text-2xl font-bold tracking-tight sm:text-3xl">Sambutan Ketua</h2>
       <div class="mt-6 flex flex-col gap-8 sm:flex-row">
         {ketua.foto && (
-          <Image src={ketua.foto.src} alt={ketua.foto.alt} widths={[200, 400]} sizes="200px" class="h-auto w-40 shrink-0 self-start shadow-lg ring-4 ring-white sm:w-48" />
+          <Image src={ketua.foto.src} alt={ketua.foto.alt} widths={[200, 400]} sizes="200px" class="h-auto w-40 shrink-0 self-start rounded-dwp shadow-lg ring-4 ring-white sm:w-48" />
         )}
         <div>
           <p class="whitespace-pre-line text-lg leading-relaxed">{ketua.teks}</p>
@@ -74,7 +74,7 @@ const bagian = [
     <ol class="mt-5 grid gap-4 md:grid-cols-2">
       {misi.map((m, i) => (
         <li class:list={['muncul flex gap-4 p-5', kartuStatis]}>
-          <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center bg-terracotta-dark font-bold text-white shadow-sm">{i + 1}</span>
+          <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-dwp bg-terracotta-dark font-bold text-white shadow-sm">{i + 1}</span>
           <p class="self-center leading-relaxed">{m}</p>
         </li>
       ))}
@@ -84,8 +84,8 @@ const bagian = [
   <section id="struktur" aria-labelledby="judul-struktur" class="mt-14">
     <h2 id="judul-struktur" class:list={[subjudul, 'muncul']}>Struktur Organisasi</h2>
     {struktur.bagan && (
-      <a href={struktur.bagan.src.src} class="muncul group mt-6 block overflow-hidden bg-white p-3 shadow-sm ring-1 ring-espresso/10 transition-shadow hover:shadow-xl sm:p-5" aria-label={`Lihat bagan ukuran penuh: ${struktur.bagan.alt}`}>
-        <Image src={struktur.bagan.src} alt={struktur.bagan.alt} widths={[640, 1280]} sizes="(min-width: 1024px) 1024px, 100vw" class="mx-auto w-full max-w-4xl" />
+      <a href={struktur.bagan.src.src} class="muncul group mt-6 block overflow-hidden rounded-dwp bg-white p-3 shadow-sm ring-1 ring-espresso/10 transition-shadow hover:shadow-xl sm:p-5" aria-label={`Lihat bagan ukuran penuh: ${struktur.bagan.alt}`}>
+        <Image src={struktur.bagan.src} alt={struktur.bagan.alt} widths={[640, 1280]} sizes="(min-width: 1024px) 1024px, 100vw" class="mx-auto w-full max-w-4xl rounded-dwp" />
       </a>
     )}
     {struktur.pengurus.length > 0 && (
@@ -94,7 +94,7 @@ const bagian = [
         <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {struktur.pengurus.map((p) => (
             <li class:list={['muncul flex items-center gap-4 p-4', kartuStatis]}>
-              <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center bg-peach text-sm font-bold">{inisial(p.nama)}</span>
+              <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center rounded-dwp bg-peach text-sm font-bold">{inisial(p.nama)}</span>
               <div class="min-w-0">
                 <p class="text-xs font-semibold uppercase tracking-wider text-gold-dark">{p.jabatan}</p>
                 <p class="mt-0.5 font-bold leading-snug">{p.nama}</p>

@@ -9,7 +9,7 @@ const { judul, keterangan } = Astro.props;
 
 <header class="mb-8 sm:mb-10">
   <h1 class="masuk text-3xl font-bold tracking-tight text-terracotta-dark sm:text-4xl">{judul}</h1>
-  <div class="garis-judul mt-3 h-1 w-16 bg-gold" aria-hidden="true"></div>
+  <div class="garis-judul mt-3 h-1 w-16 rounded-dwp bg-gold" aria-hidden="true"></div>
   {keterangan && <p class="masuk masuk-1 mt-4 max-w-prose text-lg text-espresso/85">{keterangan}</p>}
   <slot />
 </header>

@@ -23,7 +23,7 @@ const ikonCari = '<circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /
 
 <header class="header-gulir sticky top-0 z-40 border-b border-gold/40 bg-ivory/90 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-    <a href="/" class="group flex items-center gap-3 no-underline" aria-label={`${nama_situs} — Beranda`}>
+    <a href="/" class="group flex items-center gap-3 rounded-dwp no-underline" aria-label={`${nama_situs} — Beranda`}>
       <Logo height={48} class="transition duration-300 motion-safe:group-hover:rotate-6 motion-safe:group-hover:scale-105" />
       <span class="leading-tight">
         <span class="block text-sm font-bold tracking-tight sm:text-base">Dharma Wanita Persatuan</span>
@@ -42,7 +42,7 @@ const ikonCari = '<circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /
                 href={item.href}
                 aria-current={aktif ? 'page' : undefined}
                 class:list={[
-                  'block px-4 py-2 font-medium transition-colors duration-200',
+                  'block rounded-dwp px-4 py-2 font-medium transition-colors duration-200',
                   aktif ? 'bg-peach font-semibold' : 'hover:bg-peach/50',
                 ]}
               >
@@ -56,7 +56,7 @@ const ikonCari = '<circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /
             href="/cari/"
             aria-current={cariAktif ? 'page' : undefined}
             class:list={[
-              'flex items-center gap-2 px-4 py-2 font-semibold text-white shadow-sm transition-colors duration-200',
+              'flex items-center gap-2 rounded-dwp px-4 py-2 font-semibold text-white shadow-sm transition-colors duration-200',
               cariAktif ? 'bg-espresso' : 'bg-terracotta-dark hover:bg-espresso',
             ]}
           >
@@ -70,7 +70,7 @@ const ikonCari = '<circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /
     <!-- Navigasi mobile/tablet (layar < lg) -->
     <details class="group relative lg:hidden">
       <summary
-        class="flex cursor-pointer list-none items-center gap-2 bg-white px-4 py-2 font-semibold shadow-sm ring-1 ring-espresso/15 transition-colors hover:bg-peach/50 group-open:bg-peach [&::-webkit-details-marker]:hidden"
+        class="flex cursor-pointer list-none items-center gap-2 rounded-dwp bg-white px-4 py-2 font-semibold shadow-sm ring-1 ring-espresso/15 transition-colors hover:bg-peach/50 group-open:bg-peach [&::-webkit-details-marker]:hidden"
       >
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path class="group-open:hidden" d="M3 5h14M3 10h14M3 15h14" />
@@ -78,7 +78,7 @@ const ikonCari = '<circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /
         </svg>
         Menu
       </summary>
-      <nav aria-label="Navigasi utama" class="menu-turun absolute right-0 z-20 mt-3 w-64 origin-top-right bg-white p-2 shadow-xl ring-1 ring-espresso/10">
+      <nav aria-label="Navigasi utama" class="menu-turun absolute right-0 z-20 mt-3 w-64 origin-top-right rounded-dwp bg-white p-2 shadow-xl ring-1 ring-espresso/10">
         <ul class="space-y-0.5">
           {menuUtama.map((item) => {
             const aktif = isAktif(item.href, pathname);
@@ -88,7 +88,7 @@ const ikonCari = '<circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /
                   href={item.href}
                   aria-current={aktif ? 'page' : undefined}
                   class:list={[
-                    'flex items-center justify-between px-4 py-3 font-medium transition-colors',
+                    'flex items-center justify-between rounded-dwp px-4 py-3 font-medium transition-colors',
                     aktif ? 'bg-peach font-bold' : 'hover:bg-peach/50',
                   ]}
                 >
@@ -103,7 +103,7 @@ const ikonCari = '<circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /
               href="/cari/"
               aria-current={cariAktif ? 'page' : undefined}
               class:list={[
-                'flex items-center justify-center gap-2 px-4 py-3 font-semibold text-white transition-colors',
+                'flex items-center justify-center gap-2 rounded-dwp px-4 py-3 font-semibold text-white transition-colors',
                 cariAktif ? 'bg-espresso' : 'bg-terracotta-dark hover:bg-espresso',
               ]}
             >

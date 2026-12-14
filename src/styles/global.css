@@ -40,6 +40,10 @@
   --color-espresso: #2C2623;
   --color-ivory: #FDF8F5;
 
+  /* Satu ukuran sudut untuk SELURUH situs (kelas `rounded-dwp`): agak membulat,
+     tidak terlalu kotak (keputusan Codes, 14 Des 2026). Ubah di sini saja. */
+  --radius-dwp: 0.2rem;
+
   /* Roboto self-host (lihat @font-face di atas); font sistem sebagai cadangan. */
   --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 }
@@ -92,6 +96,9 @@
   }
   .konten-md blockquote {
     @apply border-l-4 border-gold pl-4 italic;
+  }
+  .konten-md img {
+    @apply rounded-dwp;
   }
 }
 
