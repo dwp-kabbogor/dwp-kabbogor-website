@@ -3,7 +3,7 @@
  * Beranda (§2.1): hero/slider foto, sambutan singkat, berita terbaru,
  * prestasi terbaru, agenda terdekat.
  *
- * Foto hero berganti otomatis tiap 10 detik dengan tombol sebelumnya/berikutnya,
+ * Foto hero berganti otomatis tiap 5 detik dengan tombol sebelumnya/berikutnya,
  * titik per foto, dan Jeda/Putar (src/scripts/hero.ts, file eksternal: aman CSP).
  */
 import { Image } from 'astro:assets';
@@ -48,7 +48,7 @@ const tautanSemua = 'font-semibold underline underline-offset-4 hover:decoration
 <BaseLayout>
   <h1 class="sr-only">Beranda</h1>
 
-  <!-- Hero / carousel: berganti otomatis tiap 10 detik + tombol (src/scripts/hero.ts).
+  <!-- Hero / carousel: berganti otomatis tiap 5 detik + tombol (src/scripts/hero.ts).
        Tanpa JavaScript: foto pertama tampil, tombol tetap tersembunyi. -->
   <section
     data-hero

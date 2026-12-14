@@ -10,7 +10,7 @@
  *   "polite" saat dijeda/dikendalikan pengguna.
  * Tanpa JavaScript: foto pertama tampil, tombol tetap tersembunyi.
  */
-const JEDA_MS = 10_000; // ganti foto tiap 10 detik
+const JEDA_MS = 5_000; // ganti foto tiap 5 detik
 
 const KELAS_TAMPIL = ['opacity-100', 'visible'];
 const KELAS_SEMBUNYI = ['opacity-0', 'invisible'];
