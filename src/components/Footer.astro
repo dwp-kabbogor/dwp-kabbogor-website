@@ -17,7 +17,7 @@ const tautan = 'group inline-flex items-center gap-1 text-ivory/80 transition-co
 <footer class="mt-20 border-t-4 border-gold bg-espresso text-ivory">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
     <div class="flex items-start gap-4">
-      <span class="shrink-0 rounded-full bg-ivory p-1 shadow-lg">
+      <span class="shrink-0 bg-ivory p-1 shadow-lg">
         <Logo height={64} />
       </span>
       <div>
@@ -31,7 +31,7 @@ const tautan = 'group inline-flex items-center gap-1 text-ivory/80 transition-co
           <ul class="mt-4 flex flex-wrap gap-2 text-sm">
             {media_sosial.map((m) => (
               <li>
-                <a href={m.url} rel="noopener noreferrer" class="inline-block rounded-full px-4 py-1.5 font-medium ring-1 ring-ivory/30 transition-colors hover:bg-peach hover:text-espresso hover:ring-peach">{m.platform}</a>
+                <a href={m.url} rel="noopener noreferrer" class="inline-block px-4 py-1.5 font-medium ring-1 ring-ivory/30 transition-colors hover:bg-peach hover:text-espresso hover:ring-peach">{m.platform}</a>
               </li>
             ))}
           </ul>

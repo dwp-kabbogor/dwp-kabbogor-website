@@ -40,7 +40,7 @@ const banyakFoto = hero.length > 1;
 const adaKeterangan = hero.some((h) => h.caption);
 // Tombol panah di atas foto: latar espresso 80% + ikon ivory (kontras ≥ 7:1 di atas foto apa pun).
 const tombolPanah =
-  'pointer-events-auto grid size-11 place-items-center rounded-full bg-espresso/80 text-ivory hover:bg-espresso focus-visible:outline-ivory';
+  'pointer-events-auto grid size-11 place-items-center bg-espresso/80 text-ivory hover:bg-espresso focus-visible:outline-ivory';
 const judulSection = 'text-2xl font-bold tracking-tight text-terracotta-dark sm:text-3xl';
 // Foto hero bertautan: garis fokus ivory di dalam foto (di luar foto tertutup overflow-hidden).
 const tautanHero = 'block focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ivory';
@@ -61,7 +61,7 @@ const panahGeser = 'transition-transform duration-300 motion-safe:group-hover:tr
     class="masuk -mx-4 sm:mx-0"
   >
     <div class="relative">
-      <ul data-hero-daftar class="grid overflow-hidden shadow-xl shadow-espresso/15 sm:rounded-3xl" aria-live="off">
+      <ul data-hero-daftar class="grid overflow-hidden shadow-xl shadow-espresso/15" aria-live="off">
         {hero.map((h, i) => {
           // Bila admin mengisi "Tautan", foto menjadi tautan (nama tautan = teks alt).
           // Slide tersembunyi memakai visibility:hidden, jadi tautannya tidak bisa difokus/diklik.
@@ -120,7 +120,7 @@ const panahGeser = 'transition-transform duration-300 motion-safe:group-hover:tr
         <button
           type="button"
           data-hero-jeda
-          class="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-semibold shadow-sm ring-1 ring-espresso/20 transition-colors hover:bg-peach"
+          class="inline-flex items-center gap-1.5 bg-white px-4 py-1.5 text-sm font-semibold shadow-sm ring-1 ring-espresso/20 transition-colors hover:bg-peach"
         >
           <svg data-ikon="jeda" viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
           <svg data-ikon="putar" viewBox="0 0 24 24" class="hidden size-4" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" /></svg>
@@ -136,7 +136,7 @@ const panahGeser = 'transition-transform duration-300 motion-safe:group-hover:tr
                 aria-current={i === 0 ? 'true' : undefined}
                 class="group grid size-8 place-items-center"
               >
-                <span class="size-3 rounded-full border-2 border-espresso group-aria-[current=true]:bg-espresso" aria-hidden="true"></span>
+                <span class="size-3 border-2 border-espresso group-aria-[current=true]:bg-espresso" aria-hidden="true"></span>
               </button>
             </li>
           ))}
@@ -146,13 +146,13 @@ const panahGeser = 'transition-transform duration-300 motion-safe:group-hover:tr
   </section>
 
   <!-- Sambutan singkat: kartu peach (teks espresso 8,71); tombol ivory/espresso 14,14. -->
-  <section aria-labelledby="judul-sambutan" class="muncul relative mt-12 overflow-hidden rounded-3xl bg-peach p-6 shadow-sm sm:p-10">
+  <section aria-labelledby="judul-sambutan" class="muncul relative mt-12 overflow-hidden bg-peach p-6 shadow-sm sm:p-10">
     <span aria-hidden="true" class="pointer-events-none absolute -top-6 right-4 select-none font-serif text-[10rem] leading-none text-white/40">&ldquo;</span>
     <div class="relative">
-      <div class="mb-3 h-1 w-12 rounded-full bg-espresso/80" aria-hidden="true"></div>
+      <div class="mb-3 h-1 w-12 bg-espresso/80" aria-hidden="true"></div>
       <h2 id="judul-sambutan" class="text-2xl font-bold tracking-tight sm:text-3xl">Selamat Datang</h2>
       <p class="mt-4 max-w-prose whitespace-pre-line text-lg leading-relaxed">{sambutan_singkat}</p>
-      <a href="/profil/#sambutan" class="group mt-6 inline-flex items-center gap-2 rounded-full bg-espresso px-5 py-2.5 font-semibold text-ivory shadow-sm transition-colors hover:bg-ivory hover:text-espresso">
+      <a href="/profil/#sambutan" class="group mt-6 inline-flex items-center gap-2 bg-espresso px-5 py-2.5 font-semibold text-ivory shadow-sm transition-colors hover:bg-ivory hover:text-espresso">
         Baca sambutan ketua <span aria-hidden="true" class={panahGeser}>→</span>
       </a>
     </div>
@@ -201,7 +201,7 @@ const panahGeser = 'transition-transform duration-300 motion-safe:group-hover:tr
     <ul data-agenda="terdekat" data-batas={JUMLAH_AGENDA} class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {agendaMendatang.map((a, i) => <AgendaItem agenda={a} lengkap={false} hidden={i >= JUMLAH_AGENDA} />)}
     </ul>
-    <p data-kosong="terdekat" class="rounded-2xl bg-white/60 p-6 text-center" hidden={agendaMendatang.length > 0}>Belum ada agenda yang akan datang.</p>
+    <p data-kosong="terdekat" class="bg-white/60 p-6 text-center" hidden={agendaMendatang.length > 0}>Belum ada agenda yang akan datang.</p>
   </section>
 
   <script>

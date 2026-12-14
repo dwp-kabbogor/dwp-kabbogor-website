@@ -25,14 +25,14 @@ function ukuran(file: string) {
 <BaseLayout title="Dokumen" description="Unduhan dokumen Dharma Wanita Persatuan Kabupaten Bogor.">
   <JudulHalaman judul="Dokumen" keterangan="Dokumen dalam format PDF yang dapat diunduh." />
   {dokumen.length === 0 ? (
-    <p class="masuk masuk-2 rounded-2xl border-2 border-dashed border-espresso/15 p-6 text-center text-espresso/80">Belum ada dokumen.</p>
+    <p class="masuk masuk-2 border-2 border-dashed border-espresso/15 p-6 text-center text-espresso/80">Belum ada dokumen.</p>
   ) : (
     <ul class="grid gap-5 md:grid-cols-2">
       {dokumen.map((d) => (
         <li id={`dokumen-${d.id}`} class:list={['muncul group flex flex-col gap-4 p-5 sm:p-6', kartuStatis]}>
           <div class="flex items-start gap-4">
             <!-- Ikon dokumen: espresso di atas peach (8,71), dekoratif. -->
-            <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center rounded-xl bg-peach transition-transform duration-300 motion-safe:group-hover:-rotate-6">
+            <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center bg-peach transition-transform duration-300 motion-safe:group-hover:-rotate-6">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
             </span>
             <div class="min-w-0">

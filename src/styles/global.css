@@ -93,9 +93,6 @@
   .konten-md blockquote {
     @apply border-l-4 border-gold pl-4 italic;
   }
-  .konten-md img {
-    @apply rounded-lg;
-  }
 }
 
 /*

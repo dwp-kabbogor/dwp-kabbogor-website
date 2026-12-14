@@ -46,10 +46,10 @@ function tampilkan(item: ItemPencarian[], kata: string) {
       // Kontras: lencana espresso/peach 8,71; judul terracotta-dark/putih 4,76.
       const li = el(
         'li',
-        'group relative rounded-2xl bg-white p-5 shadow-sm ring-1 ring-espresso/10 transition duration-300 hover:shadow-xl hover:shadow-espresso/10 motion-safe:hover:-translate-y-0.5',
+        'group relative bg-white p-5 shadow-sm ring-1 ring-espresso/10 transition duration-300 hover:shadow-xl hover:shadow-espresso/10 motion-safe:hover:-translate-y-0.5',
       );
       const atas = el('p', 'flex flex-wrap items-center gap-x-3 gap-y-1 text-sm');
-      atas.append(el('span', 'rounded-full bg-peach px-3 py-0.5 text-xs font-semibold', d.kategori));
+      atas.append(el('span', 'bg-peach px-3 py-0.5 text-xs font-semibold', d.kategori));
       const t = el('time', 'text-espresso/80', fmtTanggal.format(new Date(d.tanggal)));
       t.dateTime = d.tanggal;
       atas.append(t);
