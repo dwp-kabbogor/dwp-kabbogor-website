@@ -403,6 +403,12 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 - **Agenda masuk menu utama** (urutan terakhir) dan tidak lagi ada di kolom "Lainnya" footer. Menu desktop kini tampil mulai `lg` (1024 px), karena di 768 px enam menu + Cari tidak muat satu baris. Di bawah 1024 px dipakai tombol Menu.
 - Waktu publish CMS → situs tampil **tidak perlu diukur**.
 - Pengaturan repo (Wiki/Issues, Dependabot alerts) sudah dikerjakan Codes.
+- **Desain modern** (diminta Codes, 14 Des 2026):
+  - Font **Roboto** di-host sendiri di `src/assets/fonts/` (variable font latin, OFL; sumber dan SHA-256 di README-nya). Bukan paket npm.
+  - Animasi CSS murni di `global.css`, aktif hanya bila `prefers-reduced-motion: no-preference`: View Transitions antarhalaman, `.muncul` (scroll), `.masuk`, `.garis-judul`, `.header-gulir`, `.menu-turun`.
+  - Kartu: `kartu` (bertautan, terangkat saat hover) dan `kartuStatis` (informasi) di `src/lib/gaya.ts`, ditambah `tombolUtama` dan `tombolSekunder`.
+  - Header sticky + blur, menu berbentuk pil; footer espresso; pengurus Profil berupa kartu dengan inisial (bukan tabel).
+  - Kontras baru: ivory 80%/espresso 9,56; ivory 70%/espresso 7,68; espresso 80%/putih 7,78; placeholder espresso 70%/putih 5,58; gold-dark/putih 4,81; terracotta-dark/putih 4,76.
 
 ### 14.4 Hasil `[VERIFIKASI]` (§12)
 1. Config content collections ada di `src/content.config.ts`. Zod diimpor dari `astro/zod`.
@@ -436,6 +442,8 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 - **Hapus entri lewat Decap hanya menghapus file teksnya.** Foto dan PDF tertinggal di repo.
   - **Pengaman build** (`pengamanDokumen()` di `astro.config.mjs`, hook `astro:build:done`): file dari `public/dokumen/` yang namanya tidak dirujuk satu pun file `.md`/`.yml` di `src/content/` dibuang dari `dist/dokumen/`, sehingga tidak terbit. Daftar diambil dari `public/dokumen/`, bukan `dist/dokumen/`, supaya halaman `/dokumen/index.html` tidak ikut terhapus. File di repo tidak disentuh.
   - Sisa yatim per 14 Desember 2026: 17 foto contoh (entri kegiatan, prestasi, dan berita yang dihapus admin, ditambah `cover.jpg`, `galeri-1.jpg`, `galeri-2.jpg` di berita "bakti-sosial"), serta 2 PDF contoh (tidak terbit berkat pengaman).
+- **Animasi scroll vs minifier:** lightningcss menggabung `animation-timeline` ke shorthand `animation: … view()`, bentuk yang **diabaikan Chromium** (diuji di Edge 159). Karena itu `animation-timeline`/`-range` ditulis di aturan terpisah `[class~="…"]`. Jangan digabung kembali.
+- **`AgendaItem` tidak boleh berisi `<li>`:** `agenda.ts` memakai `li:not([hidden])` untuk pesan "Belum ada agenda".
 - **Rujukan kategori yang hilang tidak menggagalkan build.** Astro mencetak `[ERROR] Invalid content reference`, tetapi exit 0. Akibatnya berita tampil tanpa label kategori dan tidak muncul di filter kategori mana pun.
 - **Batas `max` daftar di Decap** baru dicek saat Publish; tombol Add tidak dikunci.
 - **Decap tidak menghapus media lama** saat foto diganti. File yang pernah di-commit tetap ada di riwayat Git (§5).
