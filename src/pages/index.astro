@@ -3,8 +3,8 @@
  * Beranda (§2.1): hero/slider foto, sambutan singkat, berita terbaru,
  * prestasi terbaru, agenda terdekat.
  *
- * Slider memakai CSS scroll-snap (geser di HP, scroll/tombol panah di
- * desktop) sehingga TIDAK butuh JavaScript dan aman untuk CSP ketat.
+ * Foto hero berganti otomatis tiap 10 detik dengan tombol sebelumnya/berikutnya,
+ * titik per foto, dan Jeda/Putar (src/scripts/hero.ts, file eksternal: aman CSP).
  */
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -36,6 +36,11 @@ const agendaMendatang = agenda.filter((a) => belumLewat(a.data.tanggal, hariIni)
 // Kontras di atas panel: judul terracotta-dark 3,85 (lulus teks besar ≥ 3:1, judul 24px tebal);
 // teks/tautan biasa WAJIB espresso (12,04) — terracotta-dark & gold-dark < 4,5 di sini.
 const panelSection = 'mt-12 rounded-xl bg-peach/35 p-5 sm:p-8';
+const banyakFoto = hero.length > 1;
+const adaKeterangan = hero.some((h) => h.caption);
+// Tombol panah di atas foto: latar espresso 80% + ikon ivory (kontras ≥ 7:1 di atas foto apa pun).
+const tombolPanah =
+  'pointer-events-auto grid size-11 place-items-center rounded-full bg-espresso/80 text-ivory hover:bg-espresso focus-visible:outline-ivory';
 const judulSection = 'text-2xl font-bold text-terracotta-dark';
 const tautanSemua = 'font-semibold underline underline-offset-4 hover:decoration-2';
 ---
@@ -43,36 +48,90 @@ const tautanSemua = 'font-semibold underline underline-offset-4 hover:decoration
 <BaseLayout>
   <h1 class="sr-only">Beranda</h1>
 
-  <!-- Hero / slider -->
-  <section aria-label="Foto kegiatan unggulan" class="-mx-4 sm:mx-0">
-    <ul
-      class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth sm:rounded-lg"
-      tabindex="0"
-      aria-label={hero.length > 1 ? 'Geser untuk melihat foto lainnya' : undefined}
-    >
-      {hero.map((h, i) => (
-        <li class="w-full shrink-0 snap-center">
-          <figure>
-            <Image
-              src={h.src}
-              alt={h.alt}
-              widths={[640, 1024, 1600]}
-              sizes="(min-width: 1152px) 1152px, 100vw"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : undefined}
-              class="aspect-[16/7] w-full object-cover"
-            />
-            {(h.caption || hero.length > 1) && (
-              <figcaption class="flex justify-between gap-4 bg-espresso px-4 py-2 text-sm text-ivory">
-                <span>{h.caption}</span>
-                {hero.length > 1 && <span class="shrink-0" aria-hidden="true">{i + 1} / {hero.length}</span>}
-              </figcaption>
-            )}
-          </figure>
-        </li>
-      ))}
-    </ul>
-    {hero.length > 1 && <p class="mt-2 px-4 text-center text-xs sm:px-0" aria-hidden="true">Geser foto ke samping untuk melihat lainnya ›</p>}
+  <!-- Hero / carousel: berganti otomatis tiap 10 detik + tombol (src/scripts/hero.ts).
+       Tanpa JavaScript: foto pertama tampil, tombol tetap tersembunyi. -->
+  <section
+    data-hero
+    aria-roledescription={banyakFoto ? 'carousel' : undefined}
+    aria-label="Foto kegiatan unggulan"
+    class="-mx-4 sm:mx-0"
+  >
+    <div class="relative">
+      <ul data-hero-daftar class="grid overflow-hidden sm:rounded-lg" aria-live="off">
+        {hero.map((h, i) => (
+          <li
+            data-slide
+            role={banyakFoto ? 'group' : undefined}
+            aria-roledescription={banyakFoto ? 'slide' : undefined}
+            aria-label={banyakFoto ? `${i + 1} dari ${hero.length}` : undefined}
+            aria-hidden={i === 0 ? undefined : 'true'}
+            class:list={[
+              'col-start-1 row-start-1 transition-[opacity,visibility] duration-700 motion-reduce:transition-none',
+              i === 0 ? 'visible opacity-100' : 'invisible opacity-0',
+            ]}
+          >
+            <figure class="flex h-full flex-col">
+              <Image
+                src={h.src}
+                alt={h.alt}
+                widths={[640, 1024, 1600]}
+                sizes="(min-width: 1152px) 1152px, 100vw"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+                class="aspect-[16/7] w-full object-cover"
+              />
+              {adaKeterangan && (
+                <figcaption class="flex-1 bg-espresso px-4 py-2 text-sm text-ivory">{h.caption}</figcaption>
+              )}
+            </figure>
+          </li>
+        ))}
+      </ul>
+
+      {banyakFoto && (
+        <div
+          data-hero-kontrol
+          hidden
+          class="pointer-events-none absolute inset-x-0 top-0 flex aspect-[16/7] items-center justify-between px-2 sm:px-3"
+        >
+          <button type="button" data-hero-sebelum aria-label="Foto sebelumnya" class={tombolPanah}>
+            <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <button type="button" data-hero-berikut aria-label="Foto berikutnya" class={tombolPanah}>
+            <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      )}
+    </div>
+
+    {banyakFoto && (
+      <div data-hero-kontrol hidden class="mt-3 flex items-center justify-center gap-3 px-4 sm:px-0">
+        <button
+          type="button"
+          data-hero-jeda
+          class="inline-flex items-center gap-1.5 rounded-md border border-espresso/40 px-3 py-1.5 text-sm font-semibold hover:bg-peach"
+        >
+          <svg data-ikon="jeda" viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          <svg data-ikon="putar" viewBox="0 0 24 24" class="hidden size-4" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" /></svg>
+          <span data-hero-jeda-label>Jeda</span>
+        </button>
+        <ul class="flex items-center" aria-label="Pilih foto">
+          {hero.map((_, i) => (
+            <li>
+              <button
+                type="button"
+                data-hero-titik
+                aria-label={`Tampilkan foto ${i + 1}`}
+                aria-current={i === 0 ? 'true' : undefined}
+                class="group grid size-8 place-items-center"
+              >
+                <span class="size-3 rounded-full border-2 border-espresso group-aria-[current=true]:bg-espresso" aria-hidden="true"></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </section>
 
   <!-- Sambutan singkat -->
@@ -132,5 +191,6 @@ const tautanSemua = 'font-semibold underline underline-offset-4 hover:decoration
 
   <script>
     import '../scripts/agenda';
+    import '../scripts/hero';
   </script>
 </BaseLayout>
