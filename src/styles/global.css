@@ -42,7 +42,7 @@
 
   /* Satu ukuran sudut untuk SELURUH situs (kelas `rounded-dwp`): agak membulat,
      tidak terlalu kotak (keputusan Codes, 14 Des 2026). Ubah di sini saja. */
-  --radius-dwp: 0.2rem;
+  --radius-dwp: 0.5rem;
 
   /* Roboto self-host (lihat @font-face di atas); font sistem sebagai cadangan. */
   --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;

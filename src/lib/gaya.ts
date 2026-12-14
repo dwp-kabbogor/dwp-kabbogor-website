@@ -1,7 +1,7 @@
 /**
  * Kelas Tailwind yang dipakai bersama beberapa halaman, agar tampilan seragam.
  *
- * Sudut: SELURUH situs hanya memakai `rounded-dwp` (0,2rem, token --radius-dwp di
+ * Sudut: SELURUH situs hanya memakai `rounded-dwp` (0,5rem, token --radius-dwp di
  * global.css; keputusan Codes, 14 Des 2026). Jangan memakai rounded-lg/-full/dll.
  */
 
