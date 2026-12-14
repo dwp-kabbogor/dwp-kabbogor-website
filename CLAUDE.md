@@ -353,8 +353,8 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 > File ini ada di **repo publik**: jangan menulis email, secret, token, atau nama akun pribadi di sini.
 
 ### 14.1 Status tahap (§11)
-- **Tahap 0–9 selesai.** Situs live di **https://dwp-kabbogor.pages.dev**. Login admin di `/admin/` dan upload foto lewat CMS sudah berhasil.
-- **Tahap 10 belum dikerjakan:** `docs/PANDUAN-ADMIN.md` (lihat §14.7).
+- **Tahap 0–10 selesai.** Situs live di **https://dwp-kabbogor.pages.dev**. Login admin di `/admin/` (dua akun admin) dan upload foto lewat CMS sudah berhasil.
+- **Tahap 10:** `docs/PANDUAN-ADMIN.md`. Nama tombol dicocokkan dengan teks locale `en` di bundle Decap 3.19.0. Bila field CMS berubah, perbarui panduan ini juga.
 - Perubahan sesudah Tahap 9 atas permintaan Codes:
   - logo resmi dan favicon;
   - visi-misi resmi;
@@ -362,8 +362,11 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
   - panel bertint di section Beranda;
   - carousel hero otomatis 5 detik;
   - batas jumlah foto per bagian;
-  - "Kabupaten Bogor" tidak terpisah baris di footer.
-- **Push:** dilakukan Codes sendiri. Terminal Claude Code tidak punya kredensial GitHub, jadi `git push` dari Claude gagal. Saat dicatat, ada **6 commit lokal yang belum di-push** (`ca60d05`..`e7ebb27`), ditambah commit yang memuat catatan ini. Codes meminta push ditunda.
+  - "Kabupaten Bogor" tidak terpisah baris di footer;
+  - pengaman build untuk PDF yatim (§14.5);
+  - foto hero bisa diklik (field opsional `tautan`);
+  - panel bertint juga di halaman daftar Berita, Prestasi, dan Foto Kegiatan (kelas bersama di `src/lib/gaya.ts`).
+- **Push:** dilakukan Codes sendiri. Terminal Claude Code tidak punya kredensial GitHub, jadi `git push` dari Claude gagal.
 
 ### 14.2 Infrastruktur terpasang
 | Komponen | Nilai |
@@ -391,9 +394,14 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 | Foto Kegiatan | 1–10 |
 
 - Carousel hero Beranda: berganti otomatis **tiap 5 detik**, dengan tombol panah, titik, dan Jeda/Putar, tanpa geser. Ditulis di `src/scripts/hero.ts`.
-- Panel section Beranda memakai `bg-peach/35`. Kontras di atasnya:
+- Panel bertint `bg-peach/35` (konstanta `panelBertint` di `src/lib/gaya.ts`), dipakai di section Beranda dan halaman daftar Berita, Prestasi, Foto Kegiatan. Kontras di atasnya:
   - judul terracotta-dark 3,85 (lulus hanya untuk teks besar);
   - teks dan tautan biasa **wajib espresso** (12,04).
+- File yatim: dipilih **opsi pengaman build** saja. Foto dan PDF yatim **tidak** dihapus dari repo.
+- Foto hero bisa diklik: field opsional `tautan`, hanya menerima `/…` (bukan `//`) atau `https://…`. Divalidasi di `config.yml` (pattern) dan `content.config.ts` (regex).
+- Tombol "Cari" di header dikonfirmasi.
+- Waktu publish CMS → situs tampil **tidak perlu diukur**.
+- Pengaturan repo (Wiki/Issues, Dependabot alerts) sudah dikerjakan Codes.
 
 ### 14.4 Hasil `[VERIFIKASI]` (§12)
 1. Config content collections ada di `src/content.config.ts`. Zod diimpor dari `astro/zod`.
@@ -418,14 +426,16 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
    - Ini tidak berbahaya, karena `npm ci` tidak meresolusi versi.
    - Opsional: ubah build command menjadi `node -v && npm -v && npm ci && npm run build`.
 10. URL final: `https://dwp-kabbogor.pages.dev`, sesuai rencana.
-11. Waktu publish dari CMS sampai situs tampil: **belum diukur**. Build Pages pertama dari clone sampai deploy sekitar 26 detik.
-- Uji login dengan **akun admin kedua**: belum dikonfirmasi.
+11. Waktu publish dari CMS sampai situs tampil: tidak diukur (keputusan Codes). Build Pages pertama dari clone sampai deploy sekitar 26 detik.
+- Uji login dengan **akun admin kedua**: berhasil. Avatar admin tampil di kanan atas.
 
 ### 14.5 Temuan teknis penting
 - **Cloudflare `_headers`:** header yang sama dari beberapa aturan digabung dengan koma. Karena itu aturan admin melepas dulu header lama (`! Content-Security-Policy`), baru memasang yang baru. Blok `/admin/` ditulis terpisah dari `/admin/*`. COOP sengaja tidak dipasang di admin, karena memutus `window.opener` popup login.
 - **CSP situs publik:** `build.inlineStylesheets: 'never'` dan `vite.build.assetsInlineLimit: 0`, sehingga tidak ada `<script>` atau `<style>` inline.
-- **Hapus entri lewat Decap hanya menghapus file teksnya.** Foto dan PDF tertinggal di repo. **PDF yatim di `public/dokumen/` tetap bisa diunduh publik.**
-  - Sisa yang ada saat dicatat: 8 jpg di `src/content/kegiatan/*`, 2 PDF contoh, serta `cover.jpg`, `galeri-1.jpg`, `galeri-2.jpg` di berita "bakti-sosial".
+- **Hapus entri lewat Decap hanya menghapus file teksnya.** Foto dan PDF tertinggal di repo.
+  - **Pengaman build** (`pengamanDokumen()` di `astro.config.mjs`, hook `astro:build:done`): file dari `public/dokumen/` yang namanya tidak dirujuk satu pun file `.md`/`.yml` di `src/content/` dibuang dari `dist/dokumen/`, sehingga tidak terbit. Daftar diambil dari `public/dokumen/`, bukan `dist/dokumen/`, supaya halaman `/dokumen/index.html` tidak ikut terhapus. File di repo tidak disentuh.
+  - Sisa yatim per 14 Desember 2026: 17 foto contoh (entri kegiatan, prestasi, dan berita yang dihapus admin, ditambah `cover.jpg`, `galeri-1.jpg`, `galeri-2.jpg` di berita "bakti-sosial"), serta 2 PDF contoh (tidak terbit berkat pengaman).
+- **Rujukan kategori yang hilang tidak menggagalkan build.** Astro mencetak `[ERROR] Invalid content reference`, tetapi exit 0. Akibatnya berita tampil tanpa label kategori dan tidak muncul di filter kategori mana pun.
 - **Batas `max` daftar di Decap** baru dicek saat Publish; tombol Add tidak dikunci.
 - **Decap tidak menghapus media lama** saat foto diganti. File yang pernah di-commit tetap ada di riwayat Git (§5).
 - **Pages Free:** 500 build per bulan, dipakai bersama oleh push dan Publish CMS. Build gagal tidak mengganti situs yang sedang tayang.
@@ -445,33 +455,15 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 
 ### 14.7 Tertunda dan menunggu keputusan Codes
 1. **`media_processing` Decap** (resize dan hapus EXIF/GPS sebelum upload): **JANGAN diaktifkan** tanpa persetujuan eksplisit.
-2. **File yatim**, terdiri dari tiga usulan:
-   - (a) hapus 11 foto dan 2 PDF contoh yang tidak dipakai;
-   - (b) pengaman build di `astro.config.mjs` (hook `astro:build:done`, tanpa dependency) supaya PDF `dist/dokumen/` yang tidak dirujuk entri Dokumen tidak ikut terunggah;
-   - (c) catatan di panduan admin cara menghapus PDF lewat menu Media.
-3. **Navigasi:** Agenda masuk menu utama atau tetap di footer.
-4. **Konfirmasi tambahan buatan Claude:** tombol "Cari" di header, `robots.txt`, dan halaman 404.
-5. **Repo:** matikan Wiki (bisa diedit publik) dan, opsional, Issues. Pastikan Dependabot alerts *Enabled*, sementara Dependabot security updates dan version updates tetap nonaktif.
-6. **Usulan pembaruan catatan §6.3:** esbuild → rolldown; tambahkan `@rolldown/binding`, `@astrojs/compiler-binding`, dan satteri.
-7. **Data kontak asli** masih contoh: email, telepon, dan Instagram di `pengaturan.yml`.
-8. **Konten dari admin:**
-   - judul berita kabaret berisi teks yang terulang ("Sumber Artikel berjudul …");
-   - cantumkan sumber atau izin bila diambil dari media lain;
-   - alt foto sampulnya sudah tidak sesuai.
-9. **Tawaran opsional:**
-   - foto hero bisa diklik menuju halaman tertentu (butuh field tautan baru di CMS);
-   - panel bertint diterapkan juga di halaman Berita, Prestasi, dan Foto Kegiatan;
-   - build command yang mencetak versi npm (§14.4 #9).
-10. **Sisa Tahap 9:**
-    - ukur waktu publish (#11). Claude bisa memantau dengan `git ls-remote` dan perubahan halaman live;
-    - konfirmasi login akun admin kedua;
-    - cek apakah avatar admin tampil (sempat terlihat ikon bawaan).
-11. **Tahap 10, panduan admin.** Selain isi di §11, panduan juga perlu menjelaskan:
-    - arti pesan error berbahasa Inggris (file terlalu besar, *must have no more than N items*, pattern);
-    - login ulang saat token kedaluwarsa;
-    - teks alt wajib diganti saat foto diganti;
-    - foto lama tidak terhapus otomatis;
-    - PDF harus dihapus juga lewat menu Media;
-    - foto hero mendatar dengan objek penting di tengah (dipotong ke rasio ±16:7);
-    - batas jumlah foto per bagian;
-    - tunggu 1–3 menit setelah Publish.
+2. **Navigasi:** Agenda masuk menu utama atau tetap di footer. Panduan admin saat ini ditulis netral.
+3. **Konfirmasi tambahan buatan Claude:** `robots.txt` dan halaman 404. Tombol "Cari" sudah dikonfirmasi.
+4. **Usulan pembaruan catatan §6.3:** esbuild → rolldown; tambahkan `@rolldown/binding`, `@astrojs/compiler-binding`, dan satteri.
+5. **Data kontak asli** masih contoh: email, telepon, dan Instagram di `pengaturan.yml`. Akan diisi nanti.
+6. **Konten berita kabaret** (`src/content/berita/bakti-sosial-akhir-tahun/`). Judul yang terulang sudah diperbaiki admin. Sisanya:
+   - spasi di akhir judul;
+   - alt sampul masih "Pengurus membagikan paket sembako…", padahal fotonya menampilkan rombongan memegang piala;
+   - slug/URL tidak sesuai isi. Mengganti slug akan mengubah URL;
+   - sumber atau izin artikel belum dicantumkan.
+
+   Belum jelas siapa yang memperbaiki, Claude atau admin.
+7. **Build command yang mencetak versi npm** (§14.4 #9) disetujui. Perubahannya dilakukan Codes di dashboard Pages: `node -v && npm -v && npm ci && npm run build`.
