@@ -343,3 +343,135 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 - Tampilan kalender untuk agenda (cukup daftar; bisa diubah nanti).
 - Domain kustom atau go.id (memakai subdomain gratis Cloudflare).
 - Komentar, formulir kontak dengan backend, analitik pihak ketiga.
+
+---
+
+## 14. Status Proyek dan Catatan Sesi (diperbarui 14 Desember 2026)
+
+> Bagian ini mencatat progres, hasil `[VERIFIKASI]`, keputusan Codes sesudah dokumen ini ditulis, dan pekerjaan yang tertunda.
+> Bagian ini **tidak mengubah** keputusan di §1–§13. Jika ada yang tampak bertentangan, tanyakan dulu ke Codes.
+> File ini ada di **repo publik**: jangan menulis email, secret, token, atau nama akun pribadi di sini.
+
+### 14.1 Status tahap (§11)
+- **Tahap 0–9 selesai.** Situs live di **https://dwp-kabbogor.pages.dev**. Login admin di `/admin/` dan upload foto lewat CMS sudah berhasil.
+- **Tahap 10 belum dikerjakan:** `docs/PANDUAN-ADMIN.md` (lihat §14.7).
+- Perubahan sesudah Tahap 9 atas permintaan Codes:
+  - logo resmi dan favicon;
+  - visi-misi resmi;
+  - alamat sekretariat;
+  - panel bertint di section Beranda;
+  - carousel hero otomatis 5 detik;
+  - batas jumlah foto per bagian;
+  - "Kabupaten Bogor" tidak terpisah baris di footer.
+- **Push:** dilakukan Codes sendiri. Terminal Claude Code tidak punya kredensial GitHub, jadi `git push` dari Claude gagal. Saat dicatat, ada **6 commit lokal yang belum di-push** (`ca60d05`..`e7ebb27`), ditambah commit yang memuat catatan ini. Codes meminta push ditunda.
+
+### 14.2 Infrastruktur terpasang
+| Komponen | Nilai |
+|---|---|
+| Repo | `github.com/dwp-kabbogor/dwp-kabbogor-website` (publik, paket GitHub Free). Ruleset `main`: Restrict deletions + Block force pushes, tanpa wajib PR |
+| Pages | Project `dwp-kabbogor`. Build command `npm ci && npm run build`, output `dist`, framework preset None |
+| Env Pages | `NODE_VERSION=26.15.0`, `ASTRO_TELEMETRY_DISABLED=1`, `SKIP_DEPENDENCY_INSTALL=1` |
+| Worker OAuth | `https://dwp-kabbogor-oauth.dwp-kabbogor.workers.dev`. Tiga secret terisi. `/auth` → 302 ke GitHub dengan `scope=public_repo` |
+| OAuth App | Milik organisasi. Satu redirect URI ke `/callback` Worker, tanpa wildcard, tanpa device flow. **Expire user access tokens: aktif**, sehingga admin perlu login ulang sekitar 8 jam sekali |
+| Versi | Node 26.15.0 (`.nvmrc`), npm lokal 11.21.3, astro 7.4.14, tailwindcss dan @tailwindcss/vite 4.3.5, Decap CMS 3.19.0 (bundle terkunci, SHA-256 di `public/admin/VERSION.md`) |
+
+### 14.3 Keputusan Codes (tambahan)
+- Node 26 LTS menggantikan Node 20 (EOL). Lokasi proyek tetap `~/workspace/outside_projects/web_dwp`, karena path di §10 hanya contoh.
+- 4 temuan audit *moderate* (`css-what` < 8.1.0 lewat astro → svgo 4.1.0) **diterima sementara**. Jangan pernah menjalankan `npm audit fix --force`, karena itu menurunkan astro ke 5.x. `svgo` hanya dipakai bila `svgOptimizer` diaktifkan, dan opsi itu tidak aktif.
+- Telemetry Astro dimatikan (`ASTRO_TELEMETRY_DISABLED=1` di script npm dan env Pages).
+- `.nvmrc` = `26.15.0` dan `SKIP_DEPENDENCY_INSTALL=1` disetujui.
+- GitHub Organization cukup paket **Free**.
+- Batas foto disetujui, dan dipasang di `config.yml` maupun `content.config.ts`:
+
+| Bagian | Batas |
+|---|---|
+| Hero Beranda | 1–5 |
+| Berita | 1 sampul + galeri maks. 6 |
+| Prestasi | 1–3 |
+| Foto Kegiatan | 1–10 |
+
+- Carousel hero Beranda: berganti otomatis **tiap 5 detik**, dengan tombol panah, titik, dan Jeda/Putar, tanpa geser. Ditulis di `src/scripts/hero.ts`.
+- Panel section Beranda memakai `bg-peach/35`. Kontras di atasnya:
+  - judul terracotta-dark 3,85 (lulus hanya untuk teks besar);
+  - teks dan tautan biasa **wajib espresso** (12,04).
+
+### 14.4 Hasil `[VERIFIKASI]` (§12)
+1. Config content collections ada di `src/content.config.ts`. Zod diimpor dari `astro/zod`.
+2. Semua binary native berjalan dengan `ignore-scripts=true`: sharp, `@tailwindcss/oxide`, lightningcss, `@rolldown/binding`, `@astrojs/compiler-binding`, satteri. **Vite 8 memakai rolldown, bukan esbuild.**
+3. `npm query ":attr(scripts, [postinstall])"` berfungsi.
+4. Media bersebelahan dengan entri sudah terbukti di produksi. Polanya: `path: '{{slug}}/index'` dengan `media_folder: ''`, dan foto terbaca oleh `image()`.
+5. `max_file_size` berfungsi:
+   - Foto di atas 1.048.576 B dan PDF di atas 2.097.152 B ditolak lewat `window.alert` berbahasa Inggris. File yang tepat di batas diterima.
+   - GIF dan DOCX lolos saat diunggah, tetapi **ditahan `pattern` saat Publish**.
+6. CSP admin:
+   - **TIDAK butuh `'unsafe-eval'`.** Decap melewati validasi skema bila eval dilarang. Laporan Tahap 6 yang menyatakan sebaliknya keliru dan sudah dikoreksi.
+   - Butuh `style-src 'unsafe-inline'` (Emotion), `img-src blob:` dan `avatars.githubusercontent.com`, serta `connect-src` ke `api.github.com`, `www.githubstatus.com`, dan Worker.
+   - Juga **wajib `connect-src blob:`**, karena `uploadBlob` membaca file draft dengan `fetch(blob:)`. Tanpa itu, Publish entri berfoto gagal.
+7. Format pesan OAuth:
+   - popup mengirim `authorizing:github`;
+   - opener memeriksa origin == `base_url` lalu membalas;
+   - popup mengirim `authorization:github:success:{json}`.
+8. Locale `id` tidak tersedia di Decap, jadi dipakai `en`.
+9. Pages build image v3:
+   - Default Node 22 dan npm 10. `NODE_VERSION` wajib diisi versi lengkap; `engines` dan nama sandi diabaikan.
+   - Node 26.15.0 terpasang. Versi npm yang menjalankan `npm ci` **belum pasti**, karena log hanya menyebut npm 10.9.9 bawaan image.
+   - Ini tidak berbahaya, karena `npm ci` tidak meresolusi versi.
+   - Opsional: ubah build command menjadi `node -v && npm -v && npm ci && npm run build`.
+10. URL final: `https://dwp-kabbogor.pages.dev`, sesuai rencana.
+11. Waktu publish dari CMS sampai situs tampil: **belum diukur**. Build Pages pertama dari clone sampai deploy sekitar 26 detik.
+- Uji login dengan **akun admin kedua**: belum dikonfirmasi.
+
+### 14.5 Temuan teknis penting
+- **Cloudflare `_headers`:** header yang sama dari beberapa aturan digabung dengan koma. Karena itu aturan admin melepas dulu header lama (`! Content-Security-Policy`), baru memasang yang baru. Blok `/admin/` ditulis terpisah dari `/admin/*`. COOP sengaja tidak dipasang di admin, karena memutus `window.opener` popup login.
+- **CSP situs publik:** `build.inlineStylesheets: 'never'` dan `vite.build.assetsInlineLimit: 0`, sehingga tidak ada `<script>` atau `<style>` inline.
+- **Hapus entri lewat Decap hanya menghapus file teksnya.** Foto dan PDF tertinggal di repo. **PDF yatim di `public/dokumen/` tetap bisa diunduh publik.**
+  - Sisa yang ada saat dicatat: 8 jpg di `src/content/kegiatan/*`, 2 PDF contoh, serta `cover.jpg`, `galeri-1.jpg`, `galeri-2.jpg` di berita "bakti-sosial".
+- **Batas `max` daftar di Decap** baru dicek saat Publish; tombol Add tidak dikunci.
+- **Decap tidak menghapus media lama** saat foto diganti. File yang pernah di-commit tetap ada di riwayat Git (§5).
+- **Pages Free:** 500 build per bulan, dipakai bersama oleh push dan Publish CMS. Build gagal tidak mengganti situs yang sedang tayang.
+- **Alur kerja kode:**
+  - selalu `git pull` sebelum mengedit, karena CMS juga membuat commit ke `main`;
+  - `git pull --rebase` sebelum push;
+  - force-push diblokir.
+- **Pengujian dengan Edge headless dari WSL:** lebar jendela minimum sekitar 500 px, jadi tangkapan yang lebih sempit terpotong. Ini bukan bug situs.
+- **Logo resmi** (`src/assets/logo/logo-dwp.png`) dibuat dari PNG kiriman Codes, yang latar kotak-kotaknya palsu (tanpa kanal alfa) dan bentuknya tergencet 3%. Latar dibuang dengan masker elips, lalu bentuknya dibulatkan kembali. Favicon `public/favicon.ico` (16/32/48) dan `public/apple-touch-icon.png` dibuat dari file yang sama. File vektor resmi akan lebih tajam bila tersedia.
+- **Fungsi `satuBaris()`** di `src/lib/situs.ts` menjaga "Kabupaten/Kab./Kota/Jawa + kata berikutnya" tetap satu baris.
+
+### 14.6 Aturan kerja tambahan
+- **Jangan memakai `npx` sama sekali**, termasuk `npx --no-install`. Gunakan `npm run <script>` atau `node_modules/.bin/<bin>`.
+- Jika `node -v` masih v20, awali perintah dengan `. ~/.nvm/nvm.sh && nvm use >/dev/null &&`.
+- Matikan hanya proses yang dijalankan Claude sendiri. Port 4321–4322 bisa sedang dipakai `npm run dev` milik Codes.
+- Satu commit per perubahan, ditutup trailer `Co-Authored-By`. Push hanya oleh Codes atau atas izinnya.
+
+### 14.7 Tertunda dan menunggu keputusan Codes
+1. **`media_processing` Decap** (resize dan hapus EXIF/GPS sebelum upload): **JANGAN diaktifkan** tanpa persetujuan eksplisit.
+2. **File yatim**, terdiri dari tiga usulan:
+   - (a) hapus 11 foto dan 2 PDF contoh yang tidak dipakai;
+   - (b) pengaman build di `astro.config.mjs` (hook `astro:build:done`, tanpa dependency) supaya PDF `dist/dokumen/` yang tidak dirujuk entri Dokumen tidak ikut terunggah;
+   - (c) catatan di panduan admin cara menghapus PDF lewat menu Media.
+3. **Navigasi:** Agenda masuk menu utama atau tetap di footer.
+4. **Konfirmasi tambahan buatan Claude:** tombol "Cari" di header, `robots.txt`, dan halaman 404.
+5. **Repo:** matikan Wiki (bisa diedit publik) dan, opsional, Issues. Pastikan Dependabot alerts *Enabled*, sementara Dependabot security updates dan version updates tetap nonaktif.
+6. **Usulan pembaruan catatan §6.3:** esbuild → rolldown; tambahkan `@rolldown/binding`, `@astrojs/compiler-binding`, dan satteri.
+7. **Data kontak asli** masih contoh: email, telepon, dan Instagram di `pengaturan.yml`.
+8. **Konten dari admin:**
+   - judul berita kabaret berisi teks yang terulang ("Sumber Artikel berjudul …");
+   - cantumkan sumber atau izin bila diambil dari media lain;
+   - alt foto sampulnya sudah tidak sesuai.
+9. **Tawaran opsional:**
+   - foto hero bisa diklik menuju halaman tertentu (butuh field tautan baru di CMS);
+   - panel bertint diterapkan juga di halaman Berita, Prestasi, dan Foto Kegiatan;
+   - build command yang mencetak versi npm (§14.4 #9).
+10. **Sisa Tahap 9:**
+    - ukur waktu publish (#11). Claude bisa memantau dengan `git ls-remote` dan perubahan halaman live;
+    - konfirmasi login akun admin kedua;
+    - cek apakah avatar admin tampil (sempat terlihat ikon bawaan).
+11. **Tahap 10, panduan admin.** Selain isi di §11, panduan juga perlu menjelaskan:
+    - arti pesan error berbahasa Inggris (file terlalu besar, *must have no more than N items*, pattern);
+    - login ulang saat token kedaluwarsa;
+    - teks alt wajib diganti saat foto diganti;
+    - foto lama tidak terhapus otomatis;
+    - PDF harus dihapus juga lewat menu Media;
+    - foto hero mendatar dengan objek penting di tengah (dipotong ke rasio ±16:7);
+    - batas jumlah foto per bagian;
+    - tunggu 1–3 menit setelah Publish.
