@@ -3,21 +3,24 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import JudulHalaman from '../../components/JudulHalaman.astro';
 import Kartu from '../../components/Kartu.astro';
 import { kegiatanTerurut } from '../../lib/konten';
+import { panelBertint } from '../../lib/gaya';
 
 const kegiatan = await kegiatanTerurut();
 ---
 
 <BaseLayout title="Foto Kegiatan" description="Galeri foto kegiatan Dharma Wanita Persatuan Kabupaten Bogor.">
   <JudulHalaman judul="Foto Kegiatan" />
-  {kegiatan.length === 0 ? (
-    <p>Belum ada foto kegiatan.</p>
-  ) : (
-    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {kegiatan.map((k) => (
-        <li class="flex">
-          <Kartu href={`/kegiatan/${k.id}/`} foto={k.data.foto[0]} judul={k.data.title} tanggal={k.data.date} ringkasan={k.data.lokasi} label={`${k.data.foto.length} foto`} heading="h2" />
-        </li>
-      ))}
-    </ul>
-  )}
+  <div class={panelBertint}>
+    {kegiatan.length === 0 ? (
+      <p>Belum ada foto kegiatan.</p>
+    ) : (
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {kegiatan.map((k) => (
+          <li class="flex">
+            <Kartu href={`/kegiatan/${k.id}/`} foto={k.data.foto[0]} judul={k.data.title} tanggal={k.data.date} ringkasan={k.data.lokasi} label={`${k.data.foto.length} foto`} heading="h2" />
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
 </BaseLayout>

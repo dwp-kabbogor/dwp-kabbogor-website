@@ -10,6 +10,7 @@ import type { CollectionEntry } from 'astro:content';
 import Kartu from './Kartu.astro';
 import Paginasi from './Paginasi.astro';
 import { kategoriTerurut, paginasi } from '../lib/konten';
+import { panelBertint } from '../lib/gaya';
 
 interface Props {
   /** Semua berita yang lolos filter, sudah terurut. */
@@ -31,43 +32,45 @@ const chipAktif = 'border-terracotta-dark bg-terracotta-dark text-white';
 const chipBiasa = 'border-espresso/40 hover:bg-peach';
 ---
 
-<nav aria-label="Filter kategori berita" class="mb-8">
-  <ul class="flex flex-wrap gap-2">
-    <li>
-      <a href="/berita/" aria-current={!kategoriAktif ? 'page' : undefined} class:list={[chip, !kategoriAktif ? chipAktif : chipBiasa]}>Semua</a>
-    </li>
-    {semuaKategori.map((k) => (
+<div class={panelBertint}>
+  <nav aria-label="Filter kategori berita" class="mb-8">
+    <ul class="flex flex-wrap gap-2">
       <li>
-        <a
-          href={`/berita/kategori/${k.id}/`}
-          aria-current={k.id === kategoriAktif ? 'page' : undefined}
-          class:list={[chip, k.id === kategoriAktif ? chipAktif : chipBiasa]}
-        >
-          {k.data.nama}
-        </a>
+        <a href="/berita/" aria-current={!kategoriAktif ? 'page' : undefined} class:list={[chip, !kategoriAktif ? chipAktif : chipBiasa]}>Semua</a>
       </li>
-    ))}
-  </ul>
-</nav>
+      {semuaKategori.map((k) => (
+        <li>
+          <a
+            href={`/berita/kategori/${k.id}/`}
+            aria-current={k.id === kategoriAktif ? 'page' : undefined}
+            class:list={[chip, k.id === kategoriAktif ? chipAktif : chipBiasa]}
+          >
+            {k.data.nama}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 
-{isi.length === 0 ? (
-  <p>Belum ada berita{kategoriAktif && ' pada kategori ini'}.</p>
-) : (
-  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {isi.map((b) => (
-      <li class="flex">
-        <Kartu
-          href={`/berita/${b.id}/`}
-          foto={b.data.cover}
-          judul={b.data.title}
-          tanggal={b.data.date}
-          ringkasan={b.data.ringkasan}
-          label={namaKategori.get(b.data.kategori.id)}
-          heading="h2"
-        />
-      </li>
-    ))}
-  </ul>
-)}
+  {isi.length === 0 ? (
+    <p>Belum ada berita{kategoriAktif && ' pada kategori ini'}.</p>
+  ) : (
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {isi.map((b) => (
+        <li class="flex">
+          <Kartu
+            href={`/berita/${b.id}/`}
+            foto={b.data.cover}
+            judul={b.data.title}
+            tanggal={b.data.date}
+            ringkasan={b.data.ringkasan}
+            label={namaKategori.get(b.data.kategori.id)}
+            heading="h2"
+          />
+        </li>
+      ))}
+    </ul>
+  )}
 
-<Paginasi halaman={halaman} totalHalaman={totalHalaman} dasar={dasar} />
+  <Paginasi halaman={halaman} totalHalaman={totalHalaman} dasar={dasar} />
+</div>

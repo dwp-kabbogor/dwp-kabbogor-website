@@ -12,6 +12,7 @@ import Kartu from '../components/Kartu.astro';
 import AgendaItem from '../components/AgendaItem.astro';
 import { agendaTerurut, beritaTerurut, belumLewat, getSingleton, kategoriTerurut, prestasiTerurut } from '../lib/konten';
 import { hariIniWIB } from '../lib/tanggal';
+import { panelBertint } from '../lib/gaya';
 
 const JUMLAH_BERITA = 3;
 const JUMLAH_PRESTASI = 3;
@@ -32,10 +33,9 @@ const namaKategori = new Map(kategori.map((k) => [k.id, k.data.nama]));
 const hariIni = hariIniWIB();
 const agendaMendatang = agenda.filter((a) => belumLewat(a.data.tanggal, hariIni));
 
-// Panel bertint peach 35% (≈ #FBE2D7) agar kartu putih di dalamnya lebih menonjol.
-// Kontras di atas panel: judul terracotta-dark 3,85 (lulus teks besar ≥ 3:1, judul 24px tebal);
-// teks/tautan biasa WAJIB espresso (12,04) — terracotta-dark & gold-dark < 4,5 di sini.
-const panelSection = 'mt-12 rounded-xl bg-peach/35 p-5 sm:p-8';
+// Panel bertint (aturan kontras lihat src/lib/gaya.ts): judul section terracotta-dark
+// 3,85 lulus karena teks besar (24px tebal); teks/tautan biasa WAJIB espresso.
+const panelSection = `mt-12 ${panelBertint}`;
 const banyakFoto = hero.length > 1;
 const adaKeterangan = hero.some((h) => h.caption);
 // Tombol panah di atas foto: latar espresso 80% + ikon ivory (kontras ≥ 7:1 di atas foto apa pun).
