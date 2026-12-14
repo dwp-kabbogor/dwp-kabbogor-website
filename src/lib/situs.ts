@@ -21,3 +21,12 @@ export async function getPengaturan() {
   }
   return entri.data;
 }
+
+/**
+ * Menjaga nama wilayah tetap satu baris saat teks dipatah ke baris baru,
+ * mis. "Kabupaten Bogor", "Kab. Bogor", "Kota Bogor", "Jawa Barat":
+ * spasi sesudah kata-kata itu diganti spasi tak-terputus (U+00A0).
+ */
+export function satuBaris(teks: string): string {
+  return teks.replace(/\b(Kabupaten|Kab\.|Kota|Jawa)\s+(?=\S)/g, '$1 ');
+}

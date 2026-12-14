@@ -6,7 +6,7 @@
  */
 import Logo from './Logo.astro';
 import { menuUtama, menuLainnya } from '../lib/navigasi';
-import { getPengaturan } from '../lib/situs';
+import { getPengaturan, satuBaris } from '../lib/situs';
 
 const tahun = new Date().getFullYear();
 const { nama_situs, alamat, email, telepon, media_sosial } = await getPengaturan();
@@ -17,9 +17,9 @@ const { nama_situs, alamat, email, telepon, media_sosial } = await getPengaturan
     <div class="flex items-start gap-3">
       <Logo height={64} />
       <div>
-        <p class="font-semibold">{nama_situs}</p>
+        <p class="font-semibold">{satuBaris(nama_situs)}</p>
         <address class="mt-2 space-y-1 text-sm not-italic">
-          {alamat && <p>{alamat}</p>}
+          {alamat && <p>{satuBaris(alamat)}</p>}
           {telepon && <p>Telp. <a href={`tel:${telepon.replace(/[^\d+]/g, '')}`} class="underline-offset-4 hover:underline">{telepon}</a></p>}
           {email && <p><a href={`mailto:${email}`} class="underline-offset-4 hover:underline">{email}</a></p>}
         </address>
@@ -56,7 +56,7 @@ const { nama_situs, alamat, email, telepon, media_sosial } = await getPengaturan
 
   <div class="bg-espresso text-ivory">
     <p class="mx-auto max-w-6xl px-4 py-3 text-sm">
-      &copy; {tahun} {nama_situs}
+      &copy; {tahun} {satuBaris(nama_situs)}
     </p>
   </div>
 </footer>
