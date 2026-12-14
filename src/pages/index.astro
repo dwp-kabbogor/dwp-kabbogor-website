@@ -32,8 +32,12 @@ const namaKategori = new Map(kategori.map((k) => [k.id, k.data.nama]));
 const hariIni = hariIniWIB();
 const agendaMendatang = agenda.filter((a) => belumLewat(a.data.tanggal, hariIni));
 
+// Panel bertint peach 35% (≈ #FBE2D7) agar kartu putih di dalamnya lebih menonjol.
+// Kontras di atas panel: judul terracotta-dark 3,85 (lulus teks besar ≥ 3:1, judul 24px tebal);
+// teks/tautan biasa WAJIB espresso (12,04) — terracotta-dark & gold-dark < 4,5 di sini.
+const panelSection = 'mt-12 rounded-xl bg-peach/35 p-5 sm:p-8';
 const judulSection = 'text-2xl font-bold text-terracotta-dark';
-const tautanSemua = 'font-semibold text-terracotta-dark underline underline-offset-4';
+const tautanSemua = 'font-semibold underline underline-offset-4 hover:decoration-2';
 ---
 
 <BaseLayout>
@@ -81,7 +85,7 @@ const tautanSemua = 'font-semibold text-terracotta-dark underline underline-offs
   </section>
 
   <!-- Berita terbaru -->
-  <section aria-labelledby="judul-berita" class="mt-12">
+  <section aria-labelledby="judul-berita" class={panelSection}>
     <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
       <h2 id="judul-berita" class={judulSection}>Berita Terbaru</h2>
       <a href="/berita/" class={tautanSemua}>Semua berita ›</a>
@@ -98,7 +102,7 @@ const tautanSemua = 'font-semibold text-terracotta-dark underline underline-offs
   </section>
 
   <!-- Prestasi terbaru -->
-  <section aria-labelledby="judul-prestasi" class="mt-12">
+  <section aria-labelledby="judul-prestasi" class={panelSection}>
     <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
       <h2 id="judul-prestasi" class={judulSection}>Prestasi Terbaru</h2>
       <a href="/prestasi/" class={tautanSemua}>Semua prestasi ›</a>
@@ -115,12 +119,12 @@ const tautanSemua = 'font-semibold text-terracotta-dark underline underline-offs
   </section>
 
   <!-- Agenda terdekat -->
-  <section aria-labelledby="judul-agenda" class="mt-12 max-w-3xl">
+  <section aria-labelledby="judul-agenda" class={panelSection}>
     <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
       <h2 id="judul-agenda" class={judulSection}>Agenda Terdekat</h2>
       <a href="/agenda/" class={tautanSemua}>Semua agenda ›</a>
     </div>
-    <ul data-agenda="terdekat" data-batas={JUMLAH_AGENDA} class="space-y-3">
+    <ul data-agenda="terdekat" data-batas={JUMLAH_AGENDA} class="max-w-3xl space-y-3">
       {agendaMendatang.map((a, i) => <AgendaItem agenda={a} lengkap={false} hidden={i >= JUMLAH_AGENDA} />)}
     </ul>
     <p data-kosong="terdekat" hidden={agendaMendatang.length > 0}>Belum ada agenda yang akan datang.</p>
