@@ -169,7 +169,7 @@ Hanya paket berikut yang boleh ada di `package.json`:
 | `tailwindcss` | Styling | Versi exact |
 | `@tailwindcss/vite` | Integrasi Tailwind v4 ke Vite/Astro | Versi exact |
 
-Dependency turunan yang diketahui akan ikut: `sharp` (optimasi gambar), `esbuild`/`vite`, binary native Tailwind (`@tailwindcss/oxide`, `lightningcss`).
+Dependency turunan yang diketahui akan ikut: `sharp` (optimasi gambar), `vite` + `rolldown` (`@rolldown/binding`), `@astrojs/compiler-binding` (kompiler `.astro`), `satteri` (Markdown), binary native Tailwind (`@tailwindcss/oxide`, `lightningcss`). Vite 8 memakai rolldown; esbuild tidak terpasang (dicek dengan `npm ls`, 14 Desember 2026).
 **[VERIFIKASI]**: pastikan semuanya berfungsi dengan `ignore-scripts=true`. Jika ada yang gagal, **laporkan**. **Jangan** mematikan `ignore-scripts` secara global tanpa izin.
 
 ### 6.4 Prosedur menambah dependency apa pun (termasuk devDependency)
@@ -457,7 +457,6 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 
 ### 14.7 Tertunda dan menunggu keputusan Codes
 1. **`media_processing` Decap** (resize dan hapus EXIF/GPS sebelum upload): **JANGAN diaktifkan** tanpa persetujuan eksplisit.
-2. **Usulan pembaruan catatan §6.3:** esbuild → rolldown; tambahkan `@rolldown/binding`, `@astrojs/compiler-binding`, dan satteri.
-3. **Data kontak asli** masih contoh: email, telepon, dan Instagram di `pengaturan.yml`. Akan diisi nanti.
-4. **Konten berita kabaret:** sisa perbaikan (spasi judul, alt sampul, slug, sumber artikel) **diurus admin**, bukan Claude (§14.6).
-5. **Build command yang mencetak versi npm** (§14.4 #9) disetujui. Perubahannya dilakukan Codes di dashboard Pages: `node -v && npm -v && npm ci && npm run build`.
+2. **Data kontak asli** masih contoh: email, telepon, dan Instagram di `pengaturan.yml`. Akan diisi nanti.
+3. **Konten berita kabaret:** sisa perbaikan (spasi judul, alt sampul, slug, sumber artikel) **diurus admin**, bukan Claude (§14.6).
+4. **Build command yang mencetak versi npm** (§14.4 #9) disetujui. Perubahannya dilakukan Codes di dashboard Pages: `node -v && npm -v && npm ci && npm run build`.
