@@ -1,8 +1,8 @@
 ---
 /*
- * Footer situs. Latar peach dengan teks espresso (rasio 8,71).
- * Di atas peach JANGAN memakai teks terracotta-dark/gold-dark (< 3:1).
- * Baris hak cipta berlatar espresso dengan teks ivory (rasio 14,14).
+ * Footer situs: latar espresso gelap dengan garis emas di atasnya.
+ * Kontras: teks ivory/espresso 14,14; judul kolom peach/espresso 8,71;
+ * teks ivory 80% ≥ 9 (lihat laporan kontras). Emas hanya untuk garis dekorasi.
  */
 import Logo from './Logo.astro';
 import { menuUtama, menuLainnya } from '../lib/navigasi';
@@ -10,24 +10,28 @@ import { getPengaturan, satuBaris } from '../lib/situs';
 
 const tahun = new Date().getFullYear();
 const { nama_situs, alamat, email, telepon, media_sosial } = await getPengaturan();
+const judulKolom = 'mb-4 text-sm font-semibold uppercase tracking-widest text-peach';
+const tautan = 'group inline-flex items-center gap-1 text-ivory/80 transition-colors hover:text-peach';
 ---
 
-<footer class="mt-16 bg-peach">
-  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
-    <div class="flex items-start gap-3">
-      <Logo height={64} />
+<footer class="mt-20 border-t-4 border-gold bg-espresso text-ivory">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+    <div class="flex items-start gap-4">
+      <span class="shrink-0 rounded-full bg-ivory p-1 shadow-lg">
+        <Logo height={64} />
+      </span>
       <div>
-        <p class="font-semibold">{satuBaris(nama_situs)}</p>
-        <address class="mt-2 space-y-1 text-sm not-italic">
+        <p class="text-lg font-bold leading-snug">{satuBaris(nama_situs)}</p>
+        <address class="mt-3 space-y-1.5 text-sm not-italic text-ivory/80">
           {alamat && <p>{satuBaris(alamat)}</p>}
-          {telepon && <p>Telp. <a href={`tel:${telepon.replace(/[^\d+]/g, '')}`} class="underline-offset-4 hover:underline">{telepon}</a></p>}
-          {email && <p><a href={`mailto:${email}`} class="underline-offset-4 hover:underline">{email}</a></p>}
+          {telepon && <p>Telp. <a href={`tel:${telepon.replace(/[^\d+]/g, '')}`} class="underline-offset-4 hover:text-peach hover:underline">{telepon}</a></p>}
+          {email && <p><a href={`mailto:${email}`} class="underline-offset-4 hover:text-peach hover:underline">{email}</a></p>}
         </address>
         {media_sosial.length > 0 && (
-          <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <ul class="mt-4 flex flex-wrap gap-2 text-sm">
             {media_sosial.map((m) => (
               <li>
-                <a href={m.url} rel="noopener noreferrer" class="font-medium underline underline-offset-4">{m.platform}</a>
+                <a href={m.url} rel="noopener noreferrer" class="inline-block rounded-full px-4 py-1.5 font-medium ring-1 ring-ivory/30 transition-colors hover:bg-peach hover:text-espresso hover:ring-peach">{m.platform}</a>
               </li>
             ))}
           </ul>
@@ -36,38 +40,34 @@ const { nama_situs, alamat, email, telepon, media_sosial } = await getPengaturan
     </div>
 
     <nav aria-label="Menu utama di footer">
-      <h2 class="mb-2 font-bold">Menu</h2>
-      <ul class="space-y-1">
+      <h2 class={judulKolom}>Menu</h2>
+      <ul class="space-y-2">
         {menuUtama.map((item) => (
-          <li><a href={item.href} class="underline-offset-4 hover:underline">{item.label}</a></li>
+          <li><a href={item.href} class={tautan}><span aria-hidden="true" class="transition motion-safe:group-hover:translate-x-1">›</span>{item.label}</a></li>
         ))}
       </ul>
     </nav>
 
     <nav aria-label="Tautan lainnya">
-      <h2 class="mb-2 font-bold">Lainnya</h2>
-      <ul class="space-y-1">
+      <h2 class={judulKolom}>Lainnya</h2>
+      <ul class="space-y-2">
         {menuLainnya.map((item) => (
-          <li><a href={item.href} class="underline-offset-4 hover:underline">{item.label}</a></li>
+          <li><a href={item.href} class={tautan}><span aria-hidden="true" class="transition motion-safe:group-hover:translate-x-1">›</span>{item.label}</a></li>
         ))}
       </ul>
     </nav>
   </div>
 
-  <div class="bg-espresso text-ivory">
-    <p class="mx-auto max-w-6xl px-4 py-3 text-sm">
+  <div class="border-t border-ivory/15">
+    <p class="mx-auto max-w-6xl px-4 py-5 text-sm text-ivory/70">
       &copy; {tahun} {satuBaris(nama_situs)}
     </p>
   </div>
 </footer>
 
 <style>
-  /* Cincin fokus di atas peach/espresso: terracotta-dark kurang kontras
-     di peach (2,78), jadi pakai espresso di area peach dan ivory di area gelap. */
+  /* Cincin fokus di atas latar gelap: ivory (terracotta-dark kurang kontras di espresso). */
   footer :focus-visible {
-    outline-color: var(--color-espresso);
-  }
-  footer .bg-espresso :focus-visible {
     outline-color: var(--color-ivory);
   }
 </style>

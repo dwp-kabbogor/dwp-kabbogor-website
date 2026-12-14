@@ -1,13 +1,19 @@
 ---
 /* Halaman 404. Cloudflare Pages otomatis menyajikan 404.html untuk URL yang tidak ada. */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import JudulHalaman from '../components/JudulHalaman.astro';
+import { tombolUtama, tombolSekunder } from '../lib/gaya';
 ---
 
 <BaseLayout title="Halaman Tidak Ditemukan">
-  <JudulHalaman judul="Halaman Tidak Ditemukan" keterangan="Maaf, halaman yang Anda cari tidak ada atau sudah dipindahkan." />
-  <ul class="space-y-2">
-    <li><a href="/" class="font-semibold text-terracotta-dark underline underline-offset-4">Kembali ke Beranda</a></li>
-    <li><a href="/cari/" class="font-semibold text-terracotta-dark underline underline-offset-4">Cari di situs ini</a></li>
-  </ul>
+  <section class="mx-auto max-w-xl py-10 text-center">
+    <!-- Angka dekoratif: terracotta-dark di atas ivory 4,52. -->
+    <p aria-hidden="true" class="masuk text-8xl font-black tracking-tighter text-terracotta-dark sm:text-9xl">404</p>
+    <div class="garis-judul mx-auto mt-4 h-1 w-16 rounded-full bg-gold" aria-hidden="true"></div>
+    <h1 class="masuk masuk-1 mt-6 text-2xl font-bold tracking-tight sm:text-3xl">Halaman Tidak Ditemukan</h1>
+    <p class="masuk masuk-2 mt-3 text-lg text-espresso/85">Maaf, halaman yang Anda cari tidak ada atau sudah dipindahkan.</p>
+    <div class="masuk masuk-3 mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="/" class={tombolUtama}>Kembali ke Beranda</a>
+      <a href="/cari/" class={tombolSekunder}>Cari di situs ini</a>
+    </div>
+  </section>
 </BaseLayout>

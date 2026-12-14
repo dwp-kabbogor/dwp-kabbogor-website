@@ -27,9 +27,10 @@ const semuaKategori = await kategoriTerurut();
 const namaKategori = new Map(semuaKategori.map((k) => [k.id, k.data.nama]));
 const { isi, totalHalaman } = paginasi(berita, halaman);
 
-const chip = 'inline-block rounded-full border px-4 py-1.5 text-sm font-medium';
-const chipAktif = 'border-terracotta-dark bg-terracotta-dark text-white';
-const chipBiasa = 'border-espresso/40 hover:bg-peach';
+// Pil filter di atas panel bertint: putih + teks espresso; aktif putih/terracotta-dark (4,76).
+const chip = 'inline-block rounded-full px-4 py-2 text-sm font-medium shadow-sm transition-colors';
+const chipAktif = 'bg-terracotta-dark font-semibold text-white';
+const chipBiasa = 'bg-white ring-1 ring-espresso/15 hover:bg-peach';
 ---
 
 <div class={panelBertint}>
@@ -57,7 +58,7 @@ const chipBiasa = 'border-espresso/40 hover:bg-peach';
   ) : (
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {isi.map((b) => (
-        <li class="flex">
+        <li class="muncul flex">
           <Kartu
             href={`/berita/${b.id}/`}
             foto={b.data.cover}

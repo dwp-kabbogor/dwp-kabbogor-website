@@ -17,22 +17,26 @@ const sudahLewat = semua.filter((a) => !belumLewat(a.data.tanggal, hariIni)).rev
 ---
 
 <BaseLayout title="Agenda" description="Agenda kegiatan Dharma Wanita Persatuan Kabupaten Bogor.">
-  <JudulHalaman judul="Agenda Kegiatan" />
+  <JudulHalaman judul="Agenda Kegiatan" keterangan="Jadwal kegiatan Dharma Wanita Persatuan Kabupaten Bogor." />
 
-  <section aria-labelledby="judul-akan" class="max-w-3xl">
-    <h2 id="judul-akan" class="mb-4 text-xl font-bold">Akan Datang</h2>
-    <ul data-agenda="akan" class="space-y-3">
+  <section aria-labelledby="judul-akan" class="masuk masuk-2">
+    <h2 id="judul-akan" class="mb-5 flex items-center gap-3 text-2xl font-bold tracking-tight">
+      <span aria-hidden="true" class="size-3 rounded-full bg-terracotta-dark"></span>Akan Datang
+    </h2>
+    <ul data-agenda="akan" class="grid gap-4 md:grid-cols-2">
       {akanDatang.map((a) => <AgendaItem agenda={a} />)}
     </ul>
-    <p data-kosong="akan" hidden={akanDatang.length > 0}>Belum ada agenda yang akan datang.</p>
+    <p data-kosong="akan" class="rounded-2xl border-2 border-dashed border-espresso/15 p-6 text-center text-espresso/80" hidden={akanDatang.length > 0}>Belum ada agenda yang akan datang.</p>
   </section>
 
-  <section aria-labelledby="judul-lewat" class="mt-12 max-w-3xl">
-    <h2 id="judul-lewat" class="mb-4 text-xl font-bold">Sudah Lewat</h2>
-    <ul data-agenda="lewat" class="space-y-3">
+  <section aria-labelledby="judul-lewat" class="muncul mt-14">
+    <h2 id="judul-lewat" class="mb-5 flex items-center gap-3 text-2xl font-bold tracking-tight">
+      <span aria-hidden="true" class="size-3 rounded-full bg-espresso"></span>Sudah Lewat
+    </h2>
+    <ul data-agenda="lewat" class="grid gap-4 md:grid-cols-2">
       {sudahLewat.map((a) => <AgendaItem agenda={a} />)}
     </ul>
-    <p data-kosong="lewat" hidden={sudahLewat.length > 0}>Belum ada agenda yang sudah lewat.</p>
+    <p data-kosong="lewat" class="rounded-2xl border-2 border-dashed border-espresso/15 p-6 text-center text-espresso/80" hidden={sudahLewat.length > 0}>Belum ada agenda yang sudah lewat.</p>
   </section>
 
   <script>

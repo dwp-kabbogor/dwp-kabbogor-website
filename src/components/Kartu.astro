@@ -3,10 +3,15 @@
  * Kartu ringkas untuk daftar berita, prestasi, dan kegiatan.
  * Seluruh kartu bisa diklik, tetapi hanya judul yang menjadi tautan
  * (pola "stretched link") agar pembaca layar tidak membaca isi kartu dua kali.
+ *
+ * Hover: kartu terangkat, foto membesar perlahan, panah "Selengkapnya" bergeser
+ * (gerakan hanya bila pengunjung tidak meminta gerakan dikurangi).
+ * Kontras di kartu putih: gold-dark 4,81, terracotta-dark 4,76, espresso 14,91.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { formatTanggal, isoTanggal } from '../lib/tanggal';
+import { kartu } from '../lib/gaya';
 
 interface Props {
   href: string;
@@ -14,7 +19,7 @@ interface Props {
   judul: string;
   tanggal: Date;
   ringkasan?: string;
-  /** Teks kecil di atas judul, mis. nama kategori atau tingkat prestasi. */
+  /** Lencana kecil di atas foto, mis. nama kategori atau tingkat prestasi. */
   label?: string;
   /** Tingkat heading judul kartu (default h3, mis. di bawah h2 section). */
   heading?: 'h2' | 'h3';
@@ -23,26 +28,33 @@ interface Props {
 const { href, foto, judul, tanggal, ringkasan, label, heading: H = 'h3' } = Astro.props;
 ---
 
-<article class="group relative flex flex-col overflow-hidden rounded-lg border border-espresso/15 bg-white shadow-sm transition hover:shadow-md">
-  <Image
-    src={foto.src}
-    alt={foto.alt}
-    widths={[400, 800]}
-    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-    class="aspect-[3/2] w-full object-cover"
-  />
-  <div class="flex flex-1 flex-col p-4">
+<article class:list={['group relative flex w-full flex-col overflow-hidden', kartu]}>
+  <div class="relative overflow-hidden">
+    <Image
+      src={foto.src}
+      alt={foto.alt}
+      widths={[400, 800]}
+      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+      class="aspect-[3/2] w-full object-cover transition duration-700 ease-out motion-safe:group-hover:scale-105"
+    />
     {label && (
-      <p class="mb-2 self-start rounded-full bg-peach px-3 py-0.5 text-xs font-semibold">{label}</p>
+      <p class="absolute left-3 top-3 rounded-full bg-ivory/95 px-3 py-1 text-xs font-semibold shadow-sm">{label}</p>
     )}
-    <H class="text-lg font-bold leading-snug">
-      <a href={href} class="after:absolute after:inset-0 group-hover:text-terracotta-dark group-hover:underline">
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <p class="flex items-center gap-1.5 text-sm font-medium text-gold-dark">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="14" height="13" rx="2" /><path d="M3 8h14M7 2.5v3M13 2.5v3" /></svg>
+      <time datetime={isoTanggal(tanggal)}>{formatTanggal(tanggal)}</time>
+    </p>
+    <H class="mt-2 text-lg font-bold leading-snug">
+      <a href={href} class="transition-colors after:absolute after:inset-0 group-hover:text-terracotta-dark">
         {judul}
       </a>
     </H>
-    <p class="mt-1 text-sm text-gold-dark">
-      <time datetime={isoTanggal(tanggal)}>{formatTanggal(tanggal)}</time>
+    {ringkasan && <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-espresso/80">{ringkasan}</p>}
+    <p class="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold text-terracotta-dark" aria-hidden="true">
+      Selengkapnya
+      <span class="transition-transform duration-300 motion-safe:group-hover:translate-x-1">→</span>
     </p>
-    {ringkasan && <p class="mt-2 line-clamp-3 text-sm">{ringkasan}</p>}
   </div>
 </article>

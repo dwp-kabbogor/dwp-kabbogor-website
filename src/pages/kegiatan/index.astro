@@ -16,7 +16,7 @@ const kegiatan = await kegiatanTerurut();
     ) : (
       <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {kegiatan.map((k) => (
-          <li class="flex">
+          <li class="muncul flex">
             <Kartu href={`/kegiatan/${k.id}/`} foto={k.data.foto[0]} judul={k.data.title} tanggal={k.data.date} ringkasan={k.data.lokasi} label={`${k.data.foto.length} foto`} heading="h2" />
           </li>
         ))}

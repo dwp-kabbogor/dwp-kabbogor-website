@@ -16,7 +16,7 @@ const prestasi = await prestasiTerurut();
     ) : (
       <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {prestasi.map((p) => (
-          <li class="flex">
+          <li class="muncul flex">
             <Kartu href={`/prestasi/${p.id}/`} foto={p.data.foto[0]} judul={p.data.title} tanggal={p.data.date} ringkasan={p.data.ringkasan} label={p.data.tingkat} heading="h2" />
           </li>
         ))}

@@ -16,16 +16,16 @@ const besar = await Promise.all(
 );
 ---
 
-<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
   {foto.map((f, i) => (
-    <li>
-      <a href={besar[i].src} class="block overflow-hidden rounded-lg" aria-label={`Lihat foto ukuran besar: ${f.alt}`}>
+    <li class="muncul">
+      <a href={besar[i].src} class="group block overflow-hidden rounded-2xl shadow-sm ring-1 ring-espresso/10 transition-shadow hover:shadow-xl" aria-label={`Lihat foto ukuran besar: ${f.alt}`}>
         <Image
           src={f.src}
           alt={f.alt}
           widths={[300, 600]}
           sizes="(min-width: 640px) 33vw, 50vw"
-          class="aspect-square w-full object-cover transition hover:scale-105"
+          class="aspect-square w-full object-cover transition duration-700 ease-out motion-safe:group-hover:scale-110"
         />
       </a>
     </li>

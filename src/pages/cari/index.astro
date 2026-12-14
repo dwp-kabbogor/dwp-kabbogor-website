@@ -5,31 +5,36 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JudulHalaman from '../../components/JudulHalaman.astro';
+import { tombolUtama } from '../../lib/gaya';
 ---
 
 <BaseLayout title="Pencarian" description="Cari berita, prestasi, kegiatan, agenda, dan dokumen.">
-  <JudulHalaman judul="Pencarian" />
+  <JudulHalaman judul="Pencarian" keterangan="Cari berita, prestasi, foto kegiatan, agenda, dan dokumen." />
 
-  <form data-cari="form" action="/cari/" method="get" role="search" class="flex max-w-2xl flex-col gap-2 sm:flex-row">
+  <form data-cari="form" action="/cari/" method="get" role="search" class="masuk masuk-2 flex max-w-2xl flex-col gap-3 sm:flex-row">
     <label for="kata-kunci" class="sr-only">Kata kunci</label>
-    <input
-      id="kata-kunci"
-      data-cari="input"
-      type="search"
-      name="q"
-      autocomplete="off"
-      placeholder="Ketik kata kunci, mis. bakti sosial"
-      class="min-w-0 flex-1 rounded border border-espresso/60 bg-white px-4 py-2"
-    />
-    <button type="submit" class="rounded bg-terracotta-dark px-5 py-2 font-semibold text-white hover:bg-espresso">Cari</button>
+    <div class="relative min-w-0 flex-1">
+      <svg aria-hidden="true" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-espresso/60" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg>
+      <!-- Garis kolom espresso 60% di atas putih ≥ 3:1 (komponen UI, WCAG 1.4.11). -->
+      <input
+        id="kata-kunci"
+        data-cari="input"
+        type="search"
+        name="q"
+        autocomplete="off"
+        placeholder="Ketik kata kunci, mis. bakti sosial"
+        class="w-full rounded-full border border-espresso/60 bg-white py-3 pl-12 pr-5 text-base shadow-sm transition-shadow placeholder:text-espresso/70 focus:shadow-lg focus:shadow-espresso/10"
+      />
+    </div>
+    <button type="submit" class={`${tombolUtama} px-7 py-3`}>Cari</button>
   </form>
 
   <noscript>
-    <p class="mt-4 max-w-2xl rounded bg-peach p-4">Pencarian memerlukan JavaScript. Silakan aktifkan JavaScript, atau telusuri melalui menu Berita, Prestasi, dan Foto Kegiatan.</p>
+    <p class="mt-4 max-w-2xl rounded-2xl bg-peach p-4">Pencarian memerlukan JavaScript. Silakan aktifkan JavaScript, atau telusuri melalui menu Berita, Prestasi, dan Foto Kegiatan.</p>
   </noscript>
 
   <p data-cari="status" role="status" aria-live="polite" class="mt-6 font-medium"></p>
-  <ol data-cari="hasil" class="mt-4 max-w-3xl space-y-3"></ol>
+  <ol data-cari="hasil" class="mt-4 grid max-w-3xl gap-4"></ol>
 
   <script>
     import '../../scripts/cari';

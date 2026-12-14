@@ -42,17 +42,24 @@ function tampilkan(item: ItemPencarian[], kata: string) {
   if (!hasil || !status) return;
   hasil.replaceChildren(
     ...item.map((d) => {
-      const li = el('li', 'rounded-lg border border-espresso/15 bg-white p-4');
-      li.append(el('p', 'text-xs font-semibold text-gold-dark', d.kategori));
-      const h = el('h2', 'mt-1 font-bold leading-snug');
-      const a = el('a', 'text-terracotta-dark underline underline-offset-4', d.judul);
+      // Kartu hasil (seluruh kartu bisa diklik lewat "stretched link" pada judul).
+      // Kontras: lencana espresso/peach 8,71; judul terracotta-dark/putih 4,76.
+      const li = el(
+        'li',
+        'group relative rounded-2xl bg-white p-5 shadow-sm ring-1 ring-espresso/10 transition duration-300 hover:shadow-xl hover:shadow-espresso/10 motion-safe:hover:-translate-y-0.5',
+      );
+      const atas = el('p', 'flex flex-wrap items-center gap-x-3 gap-y-1 text-sm');
+      atas.append(el('span', 'rounded-full bg-peach px-3 py-0.5 text-xs font-semibold', d.kategori));
+      const t = el('time', 'text-espresso/80', fmtTanggal.format(new Date(d.tanggal)));
+      t.dateTime = d.tanggal;
+      atas.append(t);
+      li.append(atas);
+      const h = el('h2', 'mt-2 text-lg font-bold leading-snug');
+      const a = el('a', 'text-terracotta-dark underline-offset-4 after:absolute after:inset-0 group-hover:underline', d.judul);
       a.href = d.url;
       h.append(a);
       li.append(h);
-      const t = el('time', 'text-sm', fmtTanggal.format(new Date(d.tanggal)));
-      t.dateTime = d.tanggal;
-      li.append(t);
-      if (d.ringkasan) li.append(el('p', 'mt-1 text-sm', d.ringkasan));
+      if (d.ringkasan) li.append(el('p', 'mt-1 text-sm leading-relaxed text-espresso/85', d.ringkasan));
       return li;
     }),
   );

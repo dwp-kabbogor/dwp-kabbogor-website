@@ -18,14 +18,16 @@ const { Content } = await render(berita);
 
 <BaseLayout title={title} description={ringkasan}>
   <article class="mx-auto max-w-3xl">
-    <p class="mb-2 text-sm">
-      <a href="/berita/" class="text-terracotta-dark underline underline-offset-4">‹ Semua berita</a>
+    <p class="masuk mb-5">
+      <a href="/berita/" class="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-semibold shadow-sm ring-1 ring-espresso/15 transition-colors hover:bg-peach">
+        <span aria-hidden="true" class="transition-transform duration-300 motion-safe:group-hover:-translate-x-1">←</span> Semua berita
+      </a>
     </p>
-    <h1 class="text-2xl font-bold text-terracotta-dark sm:text-3xl">{title}</h1>
-    <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-      <time datetime={isoTanggal(date)} class="text-gold-dark">{formatTanggal(date)}</time>
+    <h1 class="masuk masuk-1 text-3xl font-bold leading-tight tracking-tight text-terracotta-dark sm:text-4xl">{title}</h1>
+    <p class="masuk masuk-2 mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+      <span class="inline-flex items-center gap-1.5 font-medium text-gold-dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="14" height="13" rx="2" /><path d="M3 8h14M7 2.5v3M13 2.5v3" /></svg><time datetime={isoTanggal(date)}>{formatTanggal(date)}</time></span>
       {kategori && (
-        <a href={`/berita/kategori/${kategori.id}/`} class="rounded-full bg-peach px-3 py-0.5 font-semibold hover:underline">{kategori.data.nama}</a>
+        <a href={`/berita/kategori/${kategori.id}/`} class="rounded-full bg-peach px-3 py-1 font-semibold transition-colors hover:bg-espresso hover:text-ivory">{kategori.data.nama}</a>
       )}
     </p>
     <Image
@@ -34,14 +36,16 @@ const { Content } = await render(berita);
       widths={[640, 960, 1280]}
       sizes="(min-width: 768px) 768px, 100vw"
       loading="eager"
-      class="mt-6 w-full rounded-lg"
+      class="masuk masuk-3 mt-8 w-full rounded-3xl shadow-xl shadow-espresso/15"
     />
-    <div class="konten-md mt-6">
-      <Content />
+    <div class="muncul mt-8 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-espresso/10 sm:p-10">
+      <div class="konten-md">
+        <Content />
+      </div>
     </div>
     {galeri && galeri.length > 0 && (
-      <section class="mt-10" aria-labelledby="judul-galeri">
-        <h2 id="judul-galeri" class="mb-4 text-xl font-bold">Galeri Foto</h2>
+      <section class="mt-12" aria-labelledby="judul-galeri">
+        <h2 id="judul-galeri" class="mb-5 text-2xl font-bold tracking-tight">Galeri Foto</h2>
         <Galeri foto={galeri} />
       </section>
     )}

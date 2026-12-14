@@ -1,72 +1,108 @@
 ---
+/*
+ * Profil: sambutan ketua, visi & misi, struktur organisasi (semua dari CMS).
+ * Kontras: teks di kartu peach selalu espresso (8,71); nomor misi putih/terracotta-dark (4,76);
+ * jabatan gold-dark di kartu putih (4,81); inisial pengurus espresso/peach (8,71).
+ */
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JudulHalaman from '../../components/JudulHalaman.astro';
 import { getSingleton } from '../../lib/konten';
+import { kartuStatis } from '../../lib/gaya';
 
 const { visi, misi, struktur, sambutan_ketua: ketua } = await getSingleton('profil');
-const subjudul = 'text-xl font-bold text-terracotta-dark';
+const subjudul = 'text-2xl font-bold tracking-tight text-terracotta-dark sm:text-3xl';
+
+/** Inisial nama untuk lingkaran avatar pengurus, mis. "Hj. Siti Aminah" → "SA". */
+function inisial(nama: string) {
+  const kata = nama
+    .replace(/,.*$/, '') // buang gelar di belakang koma
+    .replace(/\(.*?\)/g, '') // buang keterangan dalam kurung
+    .split(/\s+/)
+    .filter((k) => /^\p{L}/u.test(k) && !/\.$/.test(k)); // hanya kata berhuruf; buang gelar (Hj., Dr.)
+  const huruf = (kata.length > 1 ? [kata[0], kata[kata.length - 1]] : kata).map((k) => k[0]);
+  return huruf.join('').toUpperCase() || '•';
+}
+
+const bagian = [
+  { href: '#sambutan', label: 'Sambutan Ketua' },
+  { href: '#visi-misi', label: 'Visi & Misi' },
+  { href: '#struktur', label: 'Struktur Organisasi' },
+];
 ---
 
 <BaseLayout title="Profil" description="Profil, visi-misi, dan struktur organisasi Dharma Wanita Persatuan Kabupaten Bogor.">
   <JudulHalaman judul="Profil" />
 
-  <nav aria-label="Bagian halaman profil" class="mb-10">
-    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-      <li><a href="#sambutan" class="text-terracotta-dark underline underline-offset-4">Sambutan Ketua</a></li>
-      <li><a href="#visi-misi" class="text-terracotta-dark underline underline-offset-4">Visi & Misi</a></li>
-      <li><a href="#struktur" class="text-terracotta-dark underline underline-offset-4">Struktur Organisasi</a></li>
+  <nav aria-label="Bagian halaman profil" class="masuk masuk-1 mb-10">
+    <ul class="flex flex-wrap gap-2">
+      {bagian.map((b) => (
+        <li>
+          <a href={b.href} class="inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-sm ring-1 ring-espresso/15 transition-colors hover:bg-peach">{b.label}</a>
+        </li>
+      ))}
     </ul>
   </nav>
 
-  <section id="sambutan" aria-labelledby="judul-sambutan" class="scroll-mt-4 rounded-lg bg-peach p-6 sm:p-8">
-    <h2 id="judul-sambutan" class="text-xl font-bold">Sambutan Ketua</h2>
-    <div class="mt-4 flex flex-col gap-6 sm:flex-row">
-      {ketua.foto && (
-        <Image src={ketua.foto.src} alt={ketua.foto.alt} widths={[200, 400]} sizes="200px" class="h-auto w-40 shrink-0 self-start rounded-lg sm:w-48" />
-      )}
-      <div>
-        <p class="whitespace-pre-line leading-relaxed">{ketua.teks}</p>
-        <p class="mt-4 font-bold">{ketua.nama}</p>
-        <p class="text-sm">{ketua.jabatan}</p>
+  <section id="sambutan" aria-labelledby="judul-sambutan" class="masuk masuk-2 relative overflow-hidden rounded-3xl bg-peach p-6 shadow-sm sm:p-10">
+    <span aria-hidden="true" class="pointer-events-none absolute -top-6 right-4 select-none font-serif text-[10rem] leading-none text-white/40">&ldquo;</span>
+    <div class="relative">
+      <h2 id="judul-sambutan" class="text-2xl font-bold tracking-tight sm:text-3xl">Sambutan Ketua</h2>
+      <div class="mt-6 flex flex-col gap-8 sm:flex-row">
+        {ketua.foto && (
+          <Image src={ketua.foto.src} alt={ketua.foto.alt} widths={[200, 400]} sizes="200px" class="h-auto w-40 shrink-0 self-start rounded-2xl shadow-lg ring-4 ring-white sm:w-48" />
+        )}
+        <div>
+          <p class="whitespace-pre-line text-lg leading-relaxed">{ketua.teks}</p>
+          <div class="mt-6 border-l-4 border-espresso/80 pl-4">
+            <p class="font-bold">{ketua.nama}</p>
+            <p class="text-sm">{ketua.jabatan}</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="visi-misi" aria-labelledby="judul-visi" class="mt-12 scroll-mt-4">
-    <h2 id="judul-visi" class={subjudul}>Visi</h2>
-    <p class="mt-3 max-w-prose text-lg leading-relaxed">{visi}</p>
-    <h2 class:list={[subjudul, 'mt-8']}>Misi</h2>
-    <ol class="mt-3 max-w-prose list-decimal space-y-2 pl-6 leading-relaxed">
-      {misi.map((m) => <li>{m}</li>)}
+  <section id="visi-misi" aria-labelledby="judul-visi" class="mt-14">
+    <div class:list={['muncul relative overflow-hidden p-6 sm:p-10', kartuStatis]}>
+      <div class="absolute inset-y-0 left-0 w-1.5 bg-gold" aria-hidden="true"></div>
+      <h2 id="judul-visi" class={subjudul}>Visi</h2>
+      <p class="mt-4 max-w-3xl text-xl leading-relaxed">{visi}</p>
+    </div>
+
+    <h2 class:list={[subjudul, 'muncul mt-12']}>Misi</h2>
+    <ol class="mt-5 grid gap-4 md:grid-cols-2">
+      {misi.map((m, i) => (
+        <li class:list={['muncul flex gap-4 p-5', kartuStatis]}>
+          <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full bg-terracotta-dark font-bold text-white shadow-sm">{i + 1}</span>
+          <p class="self-center leading-relaxed">{m}</p>
+        </li>
+      ))}
     </ol>
   </section>
 
-  <section id="struktur" aria-labelledby="judul-struktur" class="mt-12 scroll-mt-4">
-    <h2 id="judul-struktur" class={subjudul}>Struktur Organisasi</h2>
+  <section id="struktur" aria-labelledby="judul-struktur" class="mt-14">
+    <h2 id="judul-struktur" class:list={[subjudul, 'muncul']}>Struktur Organisasi</h2>
     {struktur.bagan && (
-      <a href={struktur.bagan.src.src} class="mt-4 block" aria-label={`Lihat bagan ukuran penuh: ${struktur.bagan.alt}`}>
-        <Image src={struktur.bagan.src} alt={struktur.bagan.alt} widths={[640, 1280]} sizes="(min-width: 1024px) 1024px, 100vw" class="w-full max-w-4xl rounded-lg border border-espresso/15" />
+      <a href={struktur.bagan.src.src} class="muncul group mt-6 block overflow-hidden rounded-3xl bg-white p-3 shadow-sm ring-1 ring-espresso/10 transition-shadow hover:shadow-xl sm:p-5" aria-label={`Lihat bagan ukuran penuh: ${struktur.bagan.alt}`}>
+        <Image src={struktur.bagan.src} alt={struktur.bagan.alt} widths={[640, 1280]} sizes="(min-width: 1024px) 1024px, 100vw" class="mx-auto w-full max-w-4xl rounded-xl" />
       </a>
     )}
     {struktur.pengurus.length > 0 && (
-      <table class="mt-6 w-full max-w-2xl border-collapse text-left">
-        <caption class="sr-only">Daftar pengurus</caption>
-        <thead>
-          <tr class="border-b-2 border-gold">
-            <th scope="col" class="py-2 pr-4">Jabatan</th>
-            <th scope="col" class="py-2">Nama</th>
-          </tr>
-        </thead>
-        <tbody>
+      <>
+        <h3 class="muncul mt-10 text-xl font-bold">Daftar Pengurus</h3>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {struktur.pengurus.map((p) => (
-            <tr class="border-b border-espresso/15">
-              <td class="py-2 pr-4 font-medium">{p.jabatan}</td>
-              <td class="py-2">{p.nama}</td>
-            </tr>
+            <li class:list={['muncul flex items-center gap-4 p-4', kartuStatis]}>
+              <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center rounded-full bg-peach text-sm font-bold">{inisial(p.nama)}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gold-dark">{p.jabatan}</p>
+                <p class="mt-0.5 font-bold leading-snug">{p.nama}</p>
+              </div>
+            </li>
           ))}
-        </tbody>
-      </table>
+        </ul>
+      </>
     )}
   </section>
 </BaseLayout>
