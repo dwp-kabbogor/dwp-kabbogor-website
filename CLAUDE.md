@@ -354,7 +354,10 @@ Selesaikan satu tahap, laporkan, lalu tunggu konfirmasi sebelum lanjut.
 
 ### 14.1 Status tahap (§11)
 - **Tahap 0–10 selesai.** Situs live di **https://dwp-kabbogor.pages.dev**. Login admin di `/admin/` (dua akun admin) dan upload foto lewat CMS sudah berhasil.
-- **Tahap 10:** `docs/PANDUAN-ADMIN.md`. Nama tombol dicocokkan dengan teks locale `en` di bundle Decap 3.19.0. Bila field CMS berubah, perbarui panduan ini juga.
+- **Tahap 10:** panduan admin sudah dibuat (nama tombol dicocokkan dengan teks locale `en` di bundle Decap 3.19.0), lalu **dihapus dari repo atas permintaan Codes** karena repo publik. Codes menyimpannya sendiri (termasuk versi PDF).
+  - **Jangan menambahkan panduan atau dokumen internal ke repo lagi.**
+  - Bila field CMS berubah, beri tahu Codes bahwa panduannya perlu diperbarui.
+  - Isi lamanya masih ada di riwayat Git publik (commit `1a2f936`). Isinya tidak memuat rahasia. Menghapusnya dari riwayat butuh force-push, yang diblokir ruleset.
 - Perubahan sesudah Tahap 9 atas permintaan Codes:
   - logo resmi dan favicon;
   - visi-misi resmi;

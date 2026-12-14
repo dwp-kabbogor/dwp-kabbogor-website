@@ -22,7 +22,7 @@ import { readdir, readFile, rm } from 'node:fs/promises';
  *
  * Yang dihapus hanya salinan di dist/ (hasil build), bukan file di repo.
  * File di public/dokumen/ tetap ada di repo dan riwayat Git; untuk membersihkannya
- * admin memakai menu Media di CMS (lihat docs/PANDUAN-ADMIN.md).
+ * admin memakai menu Media di CMS.
  * Tanpa dependency: hanya modul bawaan Node.
  */
 function pengamanDokumen() {
