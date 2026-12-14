@@ -1,8 +1,6 @@
 ---
-title: Usung Kisah Tujuh Wanita Hebat, Grup Kabaret DWP Kab Bogor Bawa Pulang
-  Piala dalam Lomba Kabaret Tingkat Jabar  Sumber Artikel berjudul "Usung Kisah
-  Tujuh Wanita Hebat, Grup Kabaret DWP Kab Bogor Bawa Pulang Piala dalam Lomba
-  Kabaret Tingkat Jabar
+title: "Usung Kisah Tujuh Wanita Hebat, Grup Kabaret DWP Kab Bogor Bawa Pulang
+  Piala dalam Lomba Kabaret Tingkat Jabar "
 date: 2026-12-08
 kategori: organisasi
 cover:
