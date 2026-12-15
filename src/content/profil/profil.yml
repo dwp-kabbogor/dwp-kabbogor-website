@@ -1,12 +1,17 @@
-visi: "Menjadi organisasi istri pegawai Aparatur Sipil Negara (ASN) yang profesional untuk memperkuat peran serta perempuan dalam pembangunan bangsa."
+visi: Menjadi organisasi istri pegawai Aparatur Sipil Negara (ASN) yang
+  profesional untuk memperkuat peran serta perempuan dalam pembangunan bangsa.
 misi:
-  - "Pengembangan Sumber Daya Manusia (SDM). Mengembangkan kualitas SDM anggota DWP agar kompeten dan berwawasan global."
-  - "Peningkatan Kesejahteraan. Menyejahterakan anggota, keluarga, dan masyarakat secara demokratis melalui tiga bidang utama: Bidang Pendidikan, Bidang Ekonomi, dan Bidang Sosial Budaya."
-  - "Kolaborasi Multipihak. Meningkatkan kerja sama dan sinergi dengan berbagai pihak (termasuk perangkat daerah Pemkab Bogor) dalam pelaksanaan program kerja."
-  - "Pengembangan Sistem Informasi. Mengembangkan sistem informasi manajemen DWP secara terintegrasi berbasis data."
+  - Mengembangkan SDM Dharma Wanita Persatuan yang berkualitas dan berwawasan
+    Global
+  - Menyejahterakan anggota, keluarga dan masyarakatmelalui Bidang Pendidikan,
+    Bidang Ekonomi dan Bidang Sosial Budaya secara emokratis
+  - Meningkatkan kerjasama multipihak dalam pelaksanaan program kerja Dharma
+    Wanita Persatuan,
+  - Mengembangkan sistem informasi Manajemen Dharma Wanita Persatuan secara
+    terintegrasi.
 struktur:
   bagan:
-    src: bagan-struktur.jpg
+    src: ketua-dwp.jpeg
     alt: Bagan struktur organisasi (contoh)
   pengurus:
     - jabatan: Ketua
@@ -23,5 +28,4 @@ sambutan_ketua:
     alt: Foto ketua (contoh)
   nama: Nama Ketua (contoh)
   jabatan: Ketua DWP Kabupaten Bogor
-  teks: >-
-    [Contoh] Teks sambutan ketua. Ganti dengan sambutan resmi melalui CMS.
+  teks: "[Contoh] Teks sambutan ketua. Ganti dengan sambutan resmi melalui CMS."
