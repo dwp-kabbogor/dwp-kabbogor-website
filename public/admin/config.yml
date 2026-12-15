@@ -80,7 +80,9 @@ collections:
               config:
                 max_file_size: 1048576 # 1 MB (§5), dicek sebelum unggah
             pattern: ['\.(jpe?g|png|webp)$', 'Format foto harus JPG, PNG, atau WebP']
-            hint: 'Maks. 1 MB. Kompres dulu di squoosh.app (lihat Panduan Admin).'
+            # Hint ini untuk Foto Sampul Berita (tempat anchor didefinisikan). Setiap pemakaian
+            # *field_foto lain menimpa hint lewat `<<: *field_foto` + `hint:` (ukuran per bagian).
+            hint: 'Mendatar 1.600 × 1.067 px (rasio 3:2), maks. 1 MB. Di daftar berita dipotong 3:2, di halaman berita tampil utuh. Kompres dulu di squoosh.app (isi lebar 1600).'
           - &field_alt
             label: Keterangan foto (untuk pembaca layar)
             name: alt
@@ -94,7 +96,10 @@ collections:
         label_singular: Foto
         summary: '{{fields.alt}}'
         hint: Opsional, maks. 6 foto. Dokumentasi lengkap taruh di menu "Foto Kegiatan".
-        fields: [*field_foto, *field_alt]
+        fields:
+          - <<: *field_foto
+            hint: 'Sisi terpanjang 1.600 px (mendatar atau tegak), maks. 1 MB. Pratinjau dipotong persegi dari tengah; foto tampil utuh saat diklik.'
+          - *field_alt
       - label: Ringkasan
         name: ringkasan
         widget: text
@@ -151,7 +156,10 @@ collections:
         label_singular: Foto
         summary: '{{fields.alt}}'
         hint: 1–3 foto (mis. penyerahan, piala, sertifikat). Foto pertama dipakai sebagai foto utama.
-        fields: [*field_foto, *field_alt]
+        fields:
+          - <<: *field_foto
+            hint: 'Foto pertama: mendatar 1.600 × 1.067 px (rasio 3:2), dipotong 3:2 di kartu. Foto lain: sisi terpanjang 1.600 px. Maks. 1 MB per foto.'
+          - *field_alt
       - { label: Ringkasan, name: ringkasan, widget: text }
       - *field_isi
 
@@ -180,7 +188,10 @@ collections:
         label_singular: Foto
         summary: '{{fields.alt}}'
         hint: 1–10 foto, idealnya sekitar 5. Foto pertama menjadi sampul.
-        fields: [*field_foto, *field_alt]
+        fields:
+          - <<: *field_foto
+            hint: 'Foto pertama (sampul): mendatar 1.600 × 1.067 px (rasio 3:2). Foto lain: sisi terpanjang 1.600 px; pratinjau dipotong persegi dari tengah. Maks. 1 MB per foto.'
+          - *field_alt
       - { label: Keterangan, name: keterangan, widget: text, required: false }
 
   # ------------------------------------------------------------------ Agenda
@@ -254,7 +265,8 @@ collections:
               Urutan di sini = urutan tampil. Pakai foto mendatar (landscape): tampil terpotong
               rasio lebar ±16:7, jadi letakkan objek penting di tengah foto.
             fields:
-              - *field_foto
+              - <<: *field_foto
+                hint: 'Mendatar 1.600 × 700 px (rasio 16:7), maks. 1 MB. Bagian atas dan bawah foto terpotong: taruh wajah/objek penting di tengah.'
               - *field_alt
               - { label: Keterangan di bawah foto, name: caption, widget: string, required: false, hint: 'Opsional. Tampil di bar gelap di bawah foto.' }
               - label: Tautan saat foto diklik
@@ -289,7 +301,10 @@ collections:
                 name: bagan
                 widget: object
                 required: false
-                fields: [*field_foto, *field_alt]
+                fields:
+                  - <<: *field_foto
+                    hint: 'Lebar 1.600–2.000 px, tidak dipotong, maks. 1 MB. Pastikan tulisan di bagan tetap terbaca; simpan sebagai JPG/WebP agar ukurannya kecil.'
+                  - *field_alt
               - label: Daftar pengurus
                 name: pengurus
                 widget: list
@@ -307,7 +322,10 @@ collections:
                 name: foto
                 widget: object
                 required: false
-                fields: [*field_foto, *field_alt]
+                fields:
+                  - <<: *field_foto
+                    hint: 'Tegak 600 × 800 px (rasio 3:4), tidak dipotong, maks. 1 MB.'
+                  - *field_alt
               - { label: Nama, name: nama, widget: string }
               - { label: Jabatan, name: jabatan, widget: string }
               - { label: Teks sambutan, name: teks, widget: text }
