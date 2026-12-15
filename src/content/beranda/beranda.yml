@@ -7,6 +7,8 @@ hero:
     caption: "[Contoh] Keterangan foto hero kedua"
   - src: hero-3.jpg
     alt: Suasana rapat pengurus
-sambutan_singkat: >-
-  [Contoh] Selamat datang di situs Dharma Wanita Persatuan Kabupaten Bogor.
-  Teks ini adalah sambutan singkat contoh yang nantinya diganti admin melalui CMS.
+  - src: whatsapp-image-2026-12-15-at-10.09.51-pm-1-.jpeg
+    alt: Wilujeng Sumping
+sambutan_singkat: "[Contoh] Selamat datang di situs Dharma Wanita Persatuan
+  Kabupaten Bogor. Teks ini adalah sambutan singkat contoh yang nantinya diganti
+  admin melalui CMS."
