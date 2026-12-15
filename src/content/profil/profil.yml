@@ -11,7 +11,7 @@ misi:
     terintegrasi.
 struktur:
   bagan:
-    src: ketua-dwp.jpeg
+    src: struktur-organigram.png
     alt: Bagan struktur organisasi (contoh)
   pengurus:
     - jabatan: Ketua
@@ -28,4 +28,4 @@ sambutan_ketua:
     alt: Foto ketua DWP Kab Bogor
   nama: Ny. Disi Ajat.R.Jatnika
   jabatan: Ketua DWP Kabupaten Bogor
-  teks: "[Contoh] Teks sambutan ketua. Ganti dengan sambutan resmi melalui CMS."
+  teks: "Teks sambutan ketua. "
